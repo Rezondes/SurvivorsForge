@@ -25,6 +25,7 @@
     <nav>
       <a href="/addons"{% if crate::app::in_section("/addons") %} aria-current="page"{% endif %}>Addons</a>
       <a href="/packs"{% if crate::app::in_section("/packs") %} aria-current="page"{% endif %}>Packs</a>
+      <a href="/asbuilder">ASBuilder</a>
       {% match user %}
       {% when Some with (u) %}
         <a href="/me/addons"{% if crate::app::in_section("/me/addons") %} aria-current="page"{% endif %}>My addons</a>

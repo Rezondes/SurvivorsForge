@@ -116,6 +116,35 @@ services:
       retries: 5
     restart: unless-stopped
 
+  # ASBuilder build planner under /asbuilder; its tables live in the `asbuilder` schema, which it
+  # creates on start (additions only, never drops).
+  asbuilder:
+    image: ghcr.io/rezondes/survivorsforge-asbuilder:${FORGE_VERSION:-latest}
+    env_file:
+    - path: ${FORGE_ENV_FILE:-.env}
+      required: false
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-forge}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-forge}
+    networks:
+      - backend
+      - edge
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /app/.next/cache
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "/nodejs/bin/node", "schema.mjs", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
   caddy:
     image: caddy:2-alpine
     env_file:
@@ -380,6 +409,12 @@ configs:
               header_up -X-Forwarded-For
               header_up -X-Real-Ip
             }
+          }
+        }
+        # ASBuilder planner. X-Forwarded-For is overwritten with the resolved visitor, which its rate limits use.
+        handle /asbuilder* {
+          reverse_proxy asbuilder:3000 {
+            header_up X-Forwarded-For {client_ip}
           }
         }
         handle {
