@@ -7,3 +7,6 @@ target
 secrets
 data
 PLAN*.md
+asbuilder/node_modules
+asbuilder/.next*
+asbuilder/*.tsbuildinfo

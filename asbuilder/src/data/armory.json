@@ -1,0 +1,946 @@
+{
+ "warrior": {
+  "sets": [
+   {
+    "name": "Recruit's",
+    "rarity": "Common",
+    "b4": "+25% gold, +30% pickup range",
+    "b8": "Cleave strikes 2 more enemies in a 30% wider arc.",
+    "tier": 0
+   },
+   {
+    "name": "Valor",
+    "rarity": "Uncommon",
+    "b4": "1.5% max health per second after 3 seconds unhurt",
+    "b8": "Thunder Clap claps again for 50% of its damage.",
+    "tier": 1
+   },
+   {
+    "name": "Might",
+    "rarity": "Rare",
+    "b4": "+1 target to every ability",
+    "b8": "Whirlwind is 50% wider and deals 30% more damage.",
+    "tier": 2
+   },
+   {
+    "name": "Wrath",
+    "rarity": "Epic",
+    "b4": "6% chance for an ability to strike twice",
+    "b8": "Each Bloodthirst hit gives 5% damage for 8 sec, stacking 5 times.",
+    "tier": 3
+   },
+   {
+    "name": "Field Marshal's",
+    "rarity": "PvP",
+    "b4": "+12% damage reduction with 5 or more enemies close",
+    "b8": "Enemies hit by Mortal Strike take 20% more damage from everything for 4 sec.",
+    "tier": 5
+   },
+   {
+    "name": "Dreadnaught",
+    "rarity": "Legendary",
+    "b4": "+30% critical damage",
+    "b8": "Execute strikes 2 more of the most wounded enemies, and each of its kills takes 0.5 sec off your other spells' cooldowns.",
+    "tier": 4
+   },
+   {
+    "name": "Heroism",
+    "rarity": "Epic",
+    "b4": "Fortified holds shielding up to 50% of your maximum health (62% with Shield Mastery). Shield Slam deals 10% more damage while Fortified protects you.",
+    "b8": "Shield Slam deals 20% more damage and additional Physical damage equal to 4.5% of your maximum health.",
+    "tier": 6,
+    "b8s": "Shield Slam deals 30% more damage and additional Physical damage equal to 6% of your maximum health."
+   }
+  ],
+  "weapons": [
+   {
+    "slot": "Weapon",
+    "items": [
+     {
+      "name": "Worn Claymore",
+      "ic": "inv_sword_08",
+      "tier": 0
+     },
+     {
+      "name": "Bastard Sword of Valor",
+      "ic": "inv_sword_07",
+      "tier": 1
+     },
+     {
+      "name": "Blackhand Doomsaw",
+      "ic": "inv_weapon_shortblade_12",
+      "tier": 2
+     },
+     {
+      "name": "Ravager's Greatblade",
+      "ic": "inv_sword_56",
+      "tier": 3
+     },
+     {
+      "name": "Sulfuras, Hand of Ragnaros",
+      "ic": "inv_hammer_unique_sulfuras",
+      "tier": 4
+     },
+     {
+      "name": "Grand Marshal's Claymore",
+      "ic": "inv_sword_39",
+      "tier": 5
+     },
+     {
+      "name": "Demonshear",
+      "ic": "inv_sword_14",
+      "tier": 6
+     }
+    ]
+   }
+  ]
+ },
+ "paladin": {
+  "sets": [
+   {
+    "name": "Squire's",
+    "rarity": "Common",
+    "b4": "+25% gold, +30% pickup range",
+    "b8": "Hammer of Wrath comes back, striking again for 60%.",
+    "tier": 0
+   },
+   {
+    "name": "Lightforge",
+    "rarity": "Uncommon",
+    "b4": "1.5% max health per second after 3 seconds unhurt",
+    "b8": "Consecration moves with you and deals 20% more damage.",
+    "tier": 1
+   },
+   {
+    "name": "Lawbringer",
+    "rarity": "Rare",
+    "b4": "+1 target to every ability",
+    "b8": "A Holy Shock kill fires another Holy Shock, once every 1.5 sec.",
+    "tier": 2
+   },
+   {
+    "name": "Judgement",
+    "rarity": "Epic",
+    "b4": "6% chance for an ability to strike twice",
+    "b8": "Enemies killed by Judgement explode for 15% of their max health on everything within 8 yards.",
+    "tier": 3
+   },
+   {
+    "name": "Field Marshal's",
+    "rarity": "PvP",
+    "b4": "+12% damage reduction with 5 or more enemies close",
+    "b8": "Hammer of Justice strikes 5 more enemies, deals 300% more damage and comes back 40% sooner, and you deal 100% more damage to enemies you stun, root, slow or fear.",
+    "tier": 5
+   },
+   {
+    "name": "Redemption",
+    "rarity": "Legendary",
+    "b4": "+30% critical damage",
+    "b8": "Exorcism leaps to 5 more enemies for 75% of its damage.",
+    "tier": 4
+   },
+   {
+    "name": "Soulforge",
+    "rarity": "Epic",
+    "b4": "Hammer of the Righteous's shield explosions deal 75% of absorbed damage instead of 50%.",
+    "b8": "Hammer of Justice deals 1.75% of the target's maximum health instead of 1.5% and explodes for 40% of your remaining shield absorption within 10 yd of its target.",
+    "tier": 6,
+    "b8s": "Hammer of Justice deals 1.9% of target maximum health; the explosion deals 65% of remaining shield absorption."
+   }
+  ],
+  "weapons": [
+   {
+    "slot": "Weapon",
+    "items": [
+     {
+      "name": "Wooden Maul",
+      "ic": "inv_hammer_01",
+      "tier": 0
+     },
+     {
+      "name": "Hammer of the Squire",
+      "ic": "inv_hammer_03",
+      "tier": 1
+     },
+     {
+      "name": "Hammer of the Lightforge",
+      "ic": "inv_hammer_03",
+      "tier": 2
+     },
+     {
+      "name": "Lightforged Hammer",
+      "ic": "inv_hammer_05",
+      "tier": 3
+     },
+     {
+      "name": "Ashbringer",
+      "ic": "inv_sword_48",
+      "tier": 4
+     },
+     {
+      "name": "Grand Marshal's Demolisher",
+      "ic": "inv_hammer_03",
+      "tier": 5
+     },
+     {
+      "name": "Hammer of the Grand Crusader",
+      "ic": "inv_hammer_06",
+      "tier": 6
+     }
+    ]
+   }
+  ]
+ },
+ "hunter": {
+  "sets": [
+   {
+    "name": "Tracker's",
+    "rarity": "Common",
+    "b4": "+25% gold, +30% pickup range",
+    "b8": "Every 5 Auto Shots fire a free Multi-Shot.",
+    "tier": 0
+   },
+   {
+    "name": "Beaststalker's",
+    "rarity": "Uncommon",
+    "b4": "1.5% max health per second after 3 seconds unhurt",
+    "b8": "When its victim dies, Serpent Sting leaps to 2 enemies near it.",
+    "tier": 1
+   },
+   {
+    "name": "Giantstalker's",
+    "rarity": "Rare",
+    "b4": "+1 target to every ability",
+    "b8": "Kill Command's cooldown is 20% shorter and it deals 30% more damage.",
+    "tier": 2
+   },
+   {
+    "name": "Dragonstalker's",
+    "rarity": "Epic",
+    "b4": "6% chance for an ability to strike twice",
+    "b8": "Volley moves with you and lasts 50% longer.",
+    "tier": 3
+   },
+   {
+    "name": "Field Marshal's",
+    "rarity": "PvP",
+    "b4": "+12% damage reduction with 5 or more enemies close",
+    "b8": "Concussive Shot strikes 5 more enemies, deals 150% more damage and comes back 40% sooner, and you deal 100% more damage to enemies you stun, root, slow or fear.",
+    "tier": 5
+   },
+   {
+    "name": "Cryptstalker",
+    "rarity": "Legendary",
+    "b4": "+30% critical damage",
+    "b8": "Aimed Shot pierces to 4 more enemies for 60% of its damage.",
+    "tier": 4
+   },
+   {
+    "name": "Beastmaster",
+    "rarity": "Epic",
+    "b4": "Bestial Wrath causes pet bites to strike 5 additional enemies for 150% damage each.",
+    "b8": "Gain an additional permanent Devilsaur Matriarch. Her bites deal 150% of Wolf base bite damage, and 50% more against Hunter's Mark targets.",
+    "tier": 6,
+    "b8s": "The Devilsaur Matriarch's bites deal 100% additional damage against Hunter's Mark targets instead of 50%."
+   }
+  ],
+  "weapons": [
+   {
+    "slot": "Weapon",
+    "items": [
+     {
+      "name": "Short Bow",
+      "ic": "inv_weapon_bow_05",
+      "tier": 0
+     },
+     {
+      "name": "Hunting Bow of the Wilds",
+      "ic": "inv_weapon_bow_08",
+      "tier": 1
+     },
+     {
+      "name": "Bow of the Dragonflight",
+      "ic": "inv_weapon_bow_13",
+      "tier": 2
+     },
+     {
+      "name": "Ahn'Qiraj Rifle",
+      "ic": "inv_weapon_rifle_11",
+      "tier": 3
+     },
+     {
+      "name": "Rhok'delar, Longbow of the Ancient Keepers",
+      "ic": "inv_weapon_bow_01",
+      "tier": 4
+     },
+     {
+      "name": "Grand Marshal's Bullseye",
+      "ic": "inv_weapon_bow_12",
+      "tier": 5
+     },
+     {
+      "name": "Ancient Bone Bow",
+      "ic": "inv_weapon_bow_08",
+      "tier": 6
+     }
+    ]
+   }
+  ]
+ },
+ "rogue": {
+  "sets": [
+   {
+    "name": "Footpad's",
+    "rarity": "Common",
+    "b4": "+25% gold, +30% pickup range",
+    "b8": "Every 3 Sinister Strikes strike twice.",
+    "tier": 0
+   },
+   {
+    "name": "Shadowcraft",
+    "rarity": "Uncommon",
+    "b4": "1.5% max health per second after 3 seconds unhurt",
+    "b8": "Enemies dying with your Rupture burst for 15% of their max health on everything within 8 yards.",
+    "tier": 1
+   },
+   {
+    "name": "Nightslayer",
+    "rarity": "Rare",
+    "b4": "+1 target to every ability",
+    "b8": "Blade Flurry spins again for 60% of its damage.",
+    "tier": 2
+   },
+   {
+    "name": "Bloodfang",
+    "rarity": "Epic",
+    "b4": "6% chance for an ability to strike twice",
+    "b8": "An Eviscerate kill readies it again, once every 1 sec.",
+    "tier": 3
+   },
+   {
+    "name": "Field Marshal's",
+    "rarity": "PvP",
+    "b4": "+12% damage reduction with 5 or more enemies close",
+    "b8": "Kidney Shot strikes 5 more enemies, deals 200% more damage and comes back 40% sooner, and you deal 100% more damage to enemies you stun, root, slow or fear.",
+    "tier": 5
+   },
+   {
+    "name": "Bonescythe",
+    "rarity": "Legendary",
+    "b4": "+30% critical damage",
+    "b8": "Sinister Strike and Backstab have a 35% chance to strike twice, and Adrenaline Rush lasts 50% longer.",
+    "tier": 4
+   },
+   {
+    "name": "Darkmantle",
+    "rarity": "Epic",
+    "b4": "Backstab and Eviscerate deal double damage below 40% enemy health instead of 30%.",
+    "b8": "Backstab and Eviscerate mark bosses and elites for death; marked targets take 35% more damage from you. One target maximum.",
+    "tier": 6,
+    "b8s": "Marked for Death increases to 40% damage and two targets. The double-damage threshold rises to 45% health."
+   }
+  ],
+  "weapons": [
+   {
+    "slot": "Main Hand",
+    "items": [
+     {
+      "name": "Worn Dagger",
+      "ic": "inv_weapon_shortblade_05",
+      "tier": 0
+     },
+     {
+      "name": "Assassin's Blade",
+      "ic": "inv_weapon_shortblade_05",
+      "tier": 1
+     },
+     {
+      "name": "Shadowcraft Dirk",
+      "ic": "inv_weapon_shortblade_02",
+      "tier": 2
+     },
+     {
+      "name": "Blackwing Shiv",
+      "ic": "inv_weapon_shortblade_28",
+      "tier": 3
+     },
+     {
+      "name": "Thunderfury, Blessed Blade of the Windseeker",
+      "ic": "inv_sword_39",
+      "tier": 4
+     },
+     {
+      "name": "Grand Marshal's Dirk",
+      "ic": "inv_weapon_shortblade_26",
+      "tier": 5
+     },
+     {
+      "name": "Mirah's Song",
+      "ic": "inv_sword_34",
+      "tier": 6
+     }
+    ]
+   },
+   {
+    "slot": "Off Hand",
+    "items": [
+     {
+      "name": "Rusty Shiv",
+      "ic": "inv_weapon_shortblade_05",
+      "tier": 0
+     },
+     {
+      "name": "Thief's Blade",
+      "ic": "inv_weapon_shortblade_05",
+      "tier": 1
+     },
+     {
+      "name": "Nightslayer Kris",
+      "ic": "inv_weapon_shortblade_02",
+      "tier": 2
+     },
+     {
+      "name": "Fang of the Faceless",
+      "ic": "inv_weapon_shortblade_28",
+      "tier": 3
+     },
+     {
+      "name": "Kingsfall",
+      "ic": "inv_knife_1h_stratholme_d_01",
+      "tier": 4
+     },
+     {
+      "name": "Grand Marshal's Mageblade",
+      "ic": "inv_weapon_shortblade_26",
+      "tier": 5
+     },
+     {
+      "name": "Bonescraper",
+      "ic": "inv_weapon_shortblade_12",
+      "tier": 6
+     }
+    ]
+   }
+  ]
+ },
+ "priest": {
+  "sets": [
+   {
+    "name": "Acolyte's",
+    "rarity": "Common",
+    "b4": "+25% gold, +30% pickup range",
+    "b8": "Smite leaps to a second enemy for 50% of its damage.",
+    "tier": 0
+   },
+   {
+    "name": "Devout",
+    "rarity": "Uncommon",
+    "b4": "1.5% max health per second after 3 seconds unhurt",
+    "b8": "When Power Word: Shield breaks it explodes for 200% of what it absorbed on everything within 8 yards.",
+    "tier": 1
+   },
+   {
+    "name": "Prophecy",
+    "rarity": "Rare",
+    "b4": "+1 target to every ability",
+    "b8": "Shadow Word: Pain strikes 2 more enemies and deals 20% more damage.",
+    "tier": 2
+   },
+   {
+    "name": "Transcendence",
+    "rarity": "Epic",
+    "b4": "6% chance for an ability to strike twice",
+    "b8": "Holy Nova rings twice, the second for 60%, and is 30% wider.",
+    "tier": 3
+   },
+   {
+    "name": "Field Marshal's",
+    "rarity": "PvP",
+    "b4": "+12% damage reduction with 5 or more enemies close",
+    "b8": "Psychic Scream deals 900% more damage and comes back 40% sooner, and you deal 100% more damage to enemies you stun, root, slow or fear.",
+    "tier": 5
+   },
+   {
+    "name": "Faith",
+    "rarity": "Legendary",
+    "b4": "+30% critical damage",
+    "b8": "A Mind Flay kill fires a free Mind Blast, once every 1 sec.",
+    "tier": 4
+   },
+   {
+    "name": "Virtuous",
+    "rarity": "Epic",
+    "b4": "Shadowy Apparitions has an 8% chance to fire a free Mind Blast per Shadow Word: Pain tick, increased from 4%.",
+    "b8": "Shadowform death explosions deal 8% of the defeated enemy's maximum health instead of 4%; Shadow Word: Pain jumps to 2 enemies.",
+    "tier": 6,
+    "b8s": "Shadowy Apparitions chance rises to 12%; Shadowform explosions deal 10% maximum health; Shadow Word: Pain jumps to 3 enemies."
+   }
+  ],
+  "weapons": [
+   {
+    "slot": "Weapon",
+    "items": [
+     {
+      "name": "Acolyte's Staff",
+      "ic": "inv_staff_02",
+      "tier": 0
+     },
+     {
+      "name": "Staff of the Devout",
+      "ic": "inv_staff_08",
+      "tier": 1
+     },
+     {
+      "name": "Staff of Prophecy",
+      "ic": "inv_staff_07",
+      "tier": 2
+     },
+     {
+      "name": "Benediction",
+      "ic": "inv_staff_30",
+      "tier": 3
+     },
+     {
+      "name": "Anathema",
+      "ic": "inv_staff_12",
+      "tier": 4
+     },
+     {
+      "name": "Grand Marshal's Stave",
+      "ic": "inv_staff_14",
+      "tier": 5
+     },
+     {
+      "name": "Staff of Metanoia",
+      "ic": "inv_staff_29",
+      "tier": 6
+     }
+    ]
+   }
+  ]
+ },
+ "shaman": {
+  "sets": [
+   {
+    "name": "Primal",
+    "rarity": "Common",
+    "b4": "+25% gold, +30% pickup range",
+    "b8": "Lightning Bolt forks to a second enemy for 50% of its damage.",
+    "tier": 0
+   },
+   {
+    "name": "Elements",
+    "rarity": "Uncommon",
+    "b4": "1.5% max health per second after 3 seconds unhurt",
+    "b8": "Enemies dying with your Flame Shock explode for 15% of their max health on everything within 8 yards.",
+    "tier": 1
+   },
+   {
+    "name": "Earthfury",
+    "rarity": "Rare",
+    "b4": "+1 target to every ability",
+    "b8": "Searing Totem deals 50% more damage and stands 50% longer.",
+    "tier": 2
+   },
+   {
+    "name": "Ten Storms",
+    "rarity": "Epic",
+    "b4": "6% chance for an ability to strike twice",
+    "b8": "Chain Lightning jumps 3 more times and deals 20% more damage.",
+    "tier": 3
+   },
+   {
+    "name": "Warlord's",
+    "rarity": "PvP",
+    "b4": "+12% damage reduction with 5 or more enemies close",
+    "b8": "Earth Shock strikes 2 more enemies, and they take 20% more damage for 5 sec.",
+    "tier": 5
+   },
+   {
+    "name": "Earthshatter",
+    "rarity": "Legendary",
+    "b4": "+30% critical damage",
+    "b8": "Fire Nova is 50% wider and deals 30% more damage.",
+    "tier": 4
+   },
+   {
+    "name": "Five Thunders",
+    "rarity": "Epic",
+    "b4": "Stormstrike deals 15% more damage and has 35% reduced cooldown.",
+    "b8": "Every Stormstrike causes Thunderburst, dealing Nature damage equal to 25% of its damage to enemies within 6 yd.",
+    "tier": 6,
+    "b8s": "Thunderburst deals 50% of Stormstrike damage and reaches 8 yd."
+   }
+  ],
+  "weapons": [
+   {
+    "slot": "Main Hand",
+    "items": [
+     {
+      "name": "Spiked Club",
+      "ic": "inv_mace_01",
+      "tier": 0
+     },
+     {
+      "name": "Mace of the Elements",
+      "ic": "inv_mace_01",
+      "tier": 1
+     },
+     {
+      "name": "Earthfury Hammer",
+      "ic": "inv_mace_1h_stratholme_d_01",
+      "tier": 2
+     },
+     {
+      "name": "Blackwing Mace",
+      "ic": "inv_mace_07",
+      "tier": 3
+     },
+     {
+      "name": "Doomhammer",
+      "ic": "inv_mace_27",
+      "tier": 4
+     },
+     {
+      "name": "High Warlord's Battle Mace",
+      "ic": "inv_hammer_20",
+      "tier": 5
+     },
+     {
+      "name": "Hand of Edward the Odd",
+      "ic": "inv_mace_14",
+      "tier": 6
+     }
+    ]
+   },
+   {
+    "slot": "Off Hand",
+    "items": [
+     {
+      "name": "Round Buckler",
+      "ic": "inv_shield_09",
+      "tier": 0
+     },
+     {
+      "name": "Crested Shield",
+      "ic": "inv_shield_04",
+      "tier": 1
+     },
+     {
+      "name": "Totem Shield",
+      "ic": "inv_shield_18",
+      "tier": 2
+     },
+     {
+      "name": "Aegis of the Ten Storms",
+      "ic": "inv_shield_21",
+      "tier": 3
+     },
+     {
+      "name": "Shield of the Earthshatter",
+      "ic": "inv_shield_28",
+      "tier": 4
+     },
+     {
+      "name": "High Warlord's Shield Wall",
+      "ic": "inv_shield_19",
+      "tier": 5
+     },
+     {
+      "name": "Crest of Retribution",
+      "ic": "inv_shield_19",
+      "tier": 6
+     }
+    ]
+   }
+  ]
+ },
+ "mage": {
+  "sets": [
+   {
+    "name": "Apprentice's",
+    "rarity": "Common",
+    "b4": "+25% gold, +30% pickup range",
+    "b8": "Arcane Missiles fires 2 more missiles.",
+    "tier": 0
+   },
+   {
+    "name": "Magister's",
+    "rarity": "Uncommon",
+    "b4": "1.5% max health per second after 3 seconds unhurt",
+    "b8": "Every 3 Arcane Explosions, one goes off twice.",
+    "tier": 1
+   },
+   {
+    "name": "Arcanist",
+    "rarity": "Rare",
+    "b4": "+1 target to every ability",
+    "b8": "Flamestrike's flames strike twice, the second for 50%.",
+    "tier": 2
+   },
+   {
+    "name": "Netherwind",
+    "rarity": "Epic",
+    "b4": "6% chance for an ability to strike twice",
+    "b8": "Blizzard moves with you and deals 20% more damage.",
+    "tier": 3
+   },
+   {
+    "name": "Field Marshal's",
+    "rarity": "PvP",
+    "b4": "+12% damage reduction with 5 or more enemies close",
+    "b8": "Frost Nova is 50% wider, deals 400% more damage and comes back 40% sooner, and you deal 100% more damage to enemies you stun, root, slow or fear.",
+    "tier": 5
+   },
+   {
+    "name": "Frostfire",
+    "rarity": "Legendary",
+    "b4": "+30% critical damage",
+    "b8": "Fireball splits, striking 2 more enemies for 60% of its damage.",
+    "tier": 4
+   },
+   {
+    "name": "Sorcerer's",
+    "rarity": "Epic",
+    "b4": "Splitting Ice reaches 7 yd instead of 5 yd and deals 125% damage instead of 100%.",
+    "b8": "Water Elemental Frostbolts also trigger Splitting Ice and deal 100% more damage to bosses and elites.",
+    "tier": 6,
+    "b8s": "Splitting Ice deals 150% damage. Water Elemental Frostbolts deal 150% more damage to bosses and elites. Your Frostbolt also deals 50% more damage to bosses and elites."
+   }
+  ],
+  "weapons": [
+   {
+    "slot": "Weapon",
+    "items": [
+     {
+      "name": "Apprentice's Staff",
+      "ic": "inv_staff_02",
+      "tier": 0
+     },
+     {
+      "name": "Magister's Staff",
+      "ic": "inv_staff_08",
+      "tier": 1
+     },
+     {
+      "name": "Arcanist's Staff",
+      "ic": "inv_staff_07",
+      "tier": 2
+     },
+     {
+      "name": "Staff of Dominance",
+      "ic": "inv_weapon_halberd_ahnqiraj",
+      "tier": 3
+     },
+     {
+      "name": "Atiesh, Greatstaff of the Guardian",
+      "ic": "inv_staff_medivh",
+      "tier": 4
+     },
+     {
+      "name": "Grand Marshal's Stave",
+      "ic": "inv_staff_14",
+      "tier": 5
+     },
+     {
+      "name": "Rod of the Ogre Magi",
+      "ic": "inv_staff_32",
+      "tier": 6
+     }
+    ]
+   }
+  ]
+ },
+ "warlock": {
+  "sets": [
+   {
+    "name": "Novice's",
+    "rarity": "Common",
+    "b4": "+25% gold, +30% pickup range",
+    "b8": "Shadow Bolt pierces to 2 more enemies for 50% of its damage.",
+    "tier": 0
+   },
+   {
+    "name": "Dreadmist",
+    "rarity": "Uncommon",
+    "b4": "1.5% max health per second after 3 seconds unhurt",
+    "b8": "When its victim dies, Curse of Agony leaps to 2 enemies near it.",
+    "tier": 1
+   },
+   {
+    "name": "Felheart",
+    "rarity": "Rare",
+    "b4": "+1 target to every ability",
+    "b8": "Drain Life drains 2 more enemies at once.",
+    "tier": 2
+   },
+   {
+    "name": "Nemesis",
+    "rarity": "Epic",
+    "b4": "6% chance for an ability to strike twice",
+    "b8": "Rain of Fire sets enemies burning for 30% of its hit over 3 sec.",
+    "tier": 3
+   },
+   {
+    "name": "Field Marshal's",
+    "rarity": "PvP",
+    "b4": "+12% damage reduction with 5 or more enemies close",
+    "b8": "Death Coil strikes 5 more enemies, deals 50% more damage, horrifies them for 3 sec and comes back 40% sooner, and you deal 60% more damage to enemies you stun, root, slow or fear.",
+    "tier": 5
+   },
+   {
+    "name": "Plagueheart",
+    "rarity": "Legendary",
+    "b4": "+30% critical damage",
+    "b8": "Corruption strikes 2 more enemies and deals 25% more damage.",
+    "tier": 4
+   },
+   {
+    "name": "Deathmist",
+    "rarity": "Epic",
+    "b4": "Conflagrate explodes for 35% of the triggering direct hit's damage within 8 yd.",
+    "b8": "Conflagrate brands its primary target for 10 seconds. Your direct spells deal 35% more damage to branded bosses and elites.",
+    "tier": 6,
+    "b8s": "The damage bonus against branded bosses and elites increases to 55%. Conflagrate also burns branded targets for 40% of its direct-hit damage over 4 seconds."
+   }
+  ],
+  "weapons": [
+   {
+    "slot": "Weapon",
+    "items": [
+     {
+      "name": "Novice's Staff",
+      "ic": "inv_staff_02",
+      "tier": 0
+     },
+     {
+      "name": "Dreadmist Staff",
+      "ic": "inv_staff_08",
+      "tier": 1
+     },
+     {
+      "name": "Felheart Staff",
+      "ic": "inv_staff_07",
+      "tier": 2
+     },
+     {
+      "name": "Staff of the Shadow Flame",
+      "ic": "inv_staff_06",
+      "tier": 3
+     },
+     {
+      "name": "Atiesh, Greatstaff of the Guardian",
+      "ic": "inv_staff_medivh",
+      "tier": 4
+     },
+     {
+      "name": "Grand Marshal's Stave",
+      "ic": "inv_staff_14",
+      "tier": 5
+     },
+     {
+      "name": "Headmaster's Charge",
+      "ic": "inv_jewelry_talisman_12",
+      "tier": 6
+     }
+    ]
+   }
+  ]
+ },
+ "druid": {
+  "sets": [
+   {
+    "name": "Thicket",
+    "rarity": "Common",
+    "b4": "+25% gold, +30% pickup range",
+    "b8": "Every 4 Wraths, one strikes twice.",
+    "tier": 0
+   },
+   {
+    "name": "Wildheart",
+    "rarity": "Uncommon",
+    "b4": "1.5% max health per second after 3 seconds unhurt",
+    "b8": "Swipe is 50% wider and makes enemies bleed for 40% of its hit over 6 sec.",
+    "tier": 1
+   },
+   {
+    "name": "Cenarion",
+    "rarity": "Rare",
+    "b4": "+1 target to every ability",
+    "b8": "Entangling Roots strikes 3 more enemies.",
+    "tier": 2
+   },
+   {
+    "name": "Stormrage",
+    "rarity": "Epic",
+    "b4": "6% chance for an ability to strike twice",
+    "b8": "Starfire bursts on every enemy within 6 yards of its target for 35% of its damage.",
+    "tier": 3
+   },
+   {
+    "name": "Field Marshal's",
+    "rarity": "PvP",
+    "b4": "+12% damage reduction with 5 or more enemies close",
+    "b8": "Shred strikes 2 more enemies, has a 33% chance to stun them for 1 sec and comes back 40% sooner, and you deal 100% more damage to enemies you stun, root, slow or fear.",
+    "tier": 5
+   },
+   {
+    "name": "Dreamwalker",
+    "rarity": "Legendary",
+    "b4": "+30% critical damage",
+    "b8": "Hurricane is 40% wider and lasts 40% longer.",
+    "tier": 4
+   },
+   {
+    "name": "Feralheart",
+    "rarity": "Epic",
+    "b4": "Regrowth and Rejuvenation heal 20% more; Tranquility reaches 15 yd instead of 12 yd.",
+    "b8": "Every qualifying Tranquility healing cast plants Seed of Life on a priority enemy; after 1.5 sec it deals 60% of the Tranquility hit's damage to that target and 5 nearby enemies within 6 yd.",
+    "tier": 6,
+    "b8s": "Seed of Life deals 100% of the Tranquility hit's damage, striking its target and 7 nearby enemies within 8 yd. Seed of Life also strikes bosses and elites twice."
+   }
+  ],
+  "weapons": [
+   {
+    "slot": "Weapon",
+    "items": [
+     {
+      "name": "Gnarled Staff",
+      "ic": "inv_staff_02",
+      "tier": 0
+     },
+     {
+      "name": "Wildheart Staff",
+      "ic": "inv_staff_08",
+      "tier": 1
+     },
+     {
+      "name": "Cenarion Staff",
+      "ic": "inv_staff_07",
+      "tier": 2
+     },
+     {
+      "name": "Staff of the Moon",
+      "ic": "inv_weapon_halberd_ahnqiraj",
+      "tier": 3
+     },
+     {
+      "name": "Atiesh, Greatstaff of the Guardian",
+      "ic": "inv_staff_medivh",
+      "tier": 4
+     },
+     {
+      "name": "Grand Marshal's Stave",
+      "ic": "inv_staff_14",
+      "tier": 5
+     },
+     {
+      "name": "Warden Staff",
+      "ic": "inv_staff_29",
+      "tier": 6
+     }
+    ]
+   }
+  ]
+ }
+}

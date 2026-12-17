@@ -1,0 +1,4295 @@
+{
+ "warrior": {
+  "arms": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "imp_heroic",
+     "x": 55,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 0,
+     "v": 0.03
+    },
+    {
+     "key": "deflection",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.01
+    },
+    {
+     "key": "imp_rend",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.15
+    },
+    {
+     "key": "tactical_mastery",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.02
+    },
+    {
+     "key": "deep_wounds",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.8
+    },
+    {
+     "key": "anger_management",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.6
+    },
+    {
+     "key": "impale",
+     "x": 55,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 0,
+     "v": 0.1
+    },
+    {
+     "key": "two_hand_spec",
+     "x": 271,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 2,
+     "v": 0.025,
+     "needs": [
+      [
+       "deep_wounds"
+      ]
+     ]
+    },
+    {
+     "key": "sweeping_strikes",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 0.7,
+     "needs": [
+      [
+       "deep_wounds"
+      ]
+     ]
+    },
+    {
+     "key": "imp_execute",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.12
+    },
+    {
+     "key": "sword_spec",
+     "x": 55,
+     "y": 492,
+     "max": 5,
+     "row": 5,
+     "col": 0,
+     "v": 0.015
+    },
+    {
+     "key": "weapon_mastery",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.1,
+     "needs": [
+      [
+       "sweeping_strikes"
+      ]
+     ]
+    },
+    {
+     "key": "mortal_wounds",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 1.0,
+     "needs": [
+      [
+       "sweeping_strikes"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "deep_wounds",
+     "sweeping_strikes"
+    ],
+    [
+     "sweeping_strikes",
+     "mortal_wounds"
+    ]
+   ]
+  },
+  "fury": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "cruelty",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.01
+    },
+    {
+     "key": "booming_voice",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.1
+    },
+    {
+     "key": "unbridled_wrath",
+     "x": 55,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 0,
+     "v": 0.06
+    },
+    {
+     "key": "imp_battle_shout",
+     "x": 271,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 2,
+     "v": 0.1
+    },
+    {
+     "key": "rampage",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 7
+    },
+    {
+     "key": "imp_cleave",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.1
+    },
+    {
+     "key": "dual_wield_spec",
+     "x": 55,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 0,
+     "v": 0.02
+    },
+    {
+     "key": "imp_whirlwind",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.06,
+     "needs": [
+      [
+       "rampage"
+      ]
+     ]
+    },
+    {
+     "key": "flurry",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 1.0,
+     "needs": [
+      [
+       "rampage"
+      ]
+     ]
+    },
+    {
+     "key": "death_wish",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.06
+    },
+    {
+     "key": "blood_craze",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.002
+    },
+    {
+     "key": "imp_berserker",
+     "x": 271,
+     "y": 492,
+     "max": 5,
+     "row": 5,
+     "col": 2,
+     "v": 0.05,
+     "needs": [
+      [
+       "flurry"
+      ]
+     ]
+    },
+    {
+     "key": "bladestorm",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 3.0,
+     "needs": [
+      [
+       "flurry"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "rampage",
+     "flurry"
+    ],
+    [
+     "flurry",
+     "bladestorm"
+    ]
+   ]
+  },
+  "protection": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "shield_spec",
+     "x": 55,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 0,
+     "v": 0.015
+    },
+    {
+     "key": "anticipation",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.03
+    },
+    {
+     "key": "imp_thunder_clap",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.015
+    },
+    {
+     "key": "toughness",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.002
+    },
+    {
+     "key": "heavy_shield",
+     "x": 55,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 0,
+     "v": 0.035
+    },
+    {
+     "key": "shockwave",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.4
+    },
+    {
+     "key": "imp_demo_shout",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.05
+    },
+    {
+     "key": "defiance",
+     "x": 55,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 0,
+     "v": 1.0
+    },
+    {
+     "key": "imp_shield_slam",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.15
+    },
+    {
+     "key": "shield_mastery",
+     "x": 55,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 0,
+     "v": 0.04,
+     "needs": [
+      [
+       "shockwave"
+      ]
+     ]
+    },
+    {
+     "key": "fortified",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 0.1,
+     "needs": [
+      [
+       "shockwave"
+      ]
+     ]
+    },
+    {
+     "key": "last_stand",
+     "x": 55,
+     "y": 492,
+     "max": 1,
+     "row": 5,
+     "col": 0,
+     "v": 90.0
+    },
+    {
+     "key": "unbreakable",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 1.0,
+     "needs": [
+      [
+       "fortified"
+      ]
+     ]
+    },
+    {
+     "key": "titan",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 0.1,
+     "needs": [
+      [
+       "fortified"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "shockwave",
+     "fortified"
+    ],
+    [
+     "fortified",
+     "titan"
+    ]
+   ]
+  }
+ },
+ "paladin": {
+  "holy": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "divine_strength",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.015
+    },
+    {
+     "key": "divine_intellect",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.4
+    },
+    {
+     "key": "healing_light",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.2
+    },
+    {
+     "key": "imp_seal",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.06
+    },
+    {
+     "key": "divine_favor",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.4
+    },
+    {
+     "key": "unyielding_faith",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.012
+    },
+    {
+     "key": "holy_power",
+     "x": 55,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 0,
+     "v": 0.01
+    },
+    {
+     "key": "lasting_judgement",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.08,
+     "needs": [
+      [
+       "divine_favor"
+      ]
+     ]
+    },
+    {
+     "key": "daybreak",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 1.0,
+     "needs": [
+      [
+       "divine_favor"
+      ]
+     ]
+    },
+    {
+     "key": "sanctified_light",
+     "x": 271,
+     "y": 402,
+     "max": 5,
+     "row": 4,
+     "col": 2,
+     "v": 0.02
+    },
+    {
+     "key": "holy_guidance",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.03
+    },
+    {
+     "key": "purifying_power",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.08,
+     "needs": [
+      [
+       "daybreak"
+      ]
+     ]
+    },
+    {
+     "key": "lights_grace",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 14.0,
+     "needs": [
+      [
+       "daybreak"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "divine_favor",
+     "daybreak"
+    ],
+    [
+     "daybreak",
+     "lights_grace"
+    ]
+   ]
+  },
+  "protection": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "imp_devotion",
+     "x": 55,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 0,
+     "v": 0.01
+    },
+    {
+     "key": "redoubt",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.04
+    },
+    {
+     "key": "imp_consecration",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.0025
+    },
+    {
+     "key": "spiritual_attunement",
+     "x": 271,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 2,
+     "v": 0.0025
+    },
+    {
+     "key": "weighted_hammer",
+     "x": 55,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 0,
+     "v": 0.03
+    },
+    {
+     "key": "hallowed_ground",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 1.0
+    },
+    {
+     "key": "judgement_crusader",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.04
+    },
+    {
+     "key": "righteous_fury",
+     "x": 55,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 0,
+     "v": 0.004
+    },
+    {
+     "key": "imp_hoj",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.15
+    },
+    {
+     "key": "blessed_life",
+     "x": 55,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 0,
+     "v": 0.03,
+     "needs": [
+      [
+       "hallowed_ground"
+      ]
+     ]
+    },
+    {
+     "key": "ardent_defender",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 0.08,
+     "needs": [
+      [
+       "hallowed_ground"
+      ]
+     ]
+    },
+    {
+     "key": "divine_intervention",
+     "x": 55,
+     "y": 492,
+     "max": 1,
+     "row": 5,
+     "col": 0,
+     "v": 90.0
+    },
+    {
+     "key": "sacred_duty",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.05,
+     "needs": [
+      [
+       "ardent_defender"
+      ]
+     ]
+    },
+    {
+     "key": "hammer_righteous",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 0.15,
+     "needs": [
+      [
+       "ardent_defender"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "hallowed_ground",
+     "ardent_defender"
+    ],
+    [
+     "ardent_defender",
+     "hammer_righteous"
+    ]
+   ]
+  },
+  "retribution": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "imp_might",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.01
+    },
+    {
+     "key": "benediction",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.015
+    },
+    {
+     "key": "imp_judgement",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.12
+    },
+    {
+     "key": "deflection_pal",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.01
+    },
+    {
+     "key": "seal_of_command",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.6
+    },
+    {
+     "key": "pursuit",
+     "x": 271,
+     "y": 223,
+     "max": 2,
+     "row": 2,
+     "col": 2,
+     "v": 0.04
+    },
+    {
+     "key": "conviction",
+     "x": 55,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 0,
+     "v": 0.015
+    },
+    {
+     "key": "righteous_hammer",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.1,
+     "needs": [
+      [
+       "seal_of_command"
+      ]
+     ]
+    },
+    {
+     "key": "art_of_war",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 0.15,
+     "needs": [
+      [
+       "seal_of_command"
+      ]
+     ]
+    },
+    {
+     "key": "sanctity_aura",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.03
+    },
+    {
+     "key": "eye_for_an_eye",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.1
+    },
+    {
+     "key": "vindication",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.04,
+     "needs": [
+      [
+       "art_of_war"
+      ]
+     ]
+    },
+    {
+     "key": "divine_storm",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 0.2,
+     "needs": [
+      [
+       "art_of_war"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "seal_of_command",
+     "art_of_war"
+    ],
+    [
+     "art_of_war",
+     "divine_storm"
+    ]
+   ]
+  }
+ },
+ "hunter": {
+  "beastmastery": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "imp_hawk",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.015
+    },
+    {
+     "key": "endurance_training",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.03
+    },
+    {
+     "key": "imp_monkey",
+     "x": 55,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 0,
+     "v": 0.01
+    },
+    {
+     "key": "pathfinding",
+     "x": 271,
+     "y": 134,
+     "max": 2,
+     "row": 1,
+     "col": 2,
+     "v": 0.04
+    },
+    {
+     "key": "tame_beast",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1
+    },
+    {
+     "key": "unleashed_fury",
+     "x": 271,
+     "y": 223,
+     "max": 5,
+     "row": 2,
+     "col": 2,
+     "v": 0.2
+    },
+    {
+     "key": "ferocity_hunter",
+     "x": 55,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 0,
+     "v": 0.01
+    },
+    {
+     "key": "spirit_bond",
+     "x": 271,
+     "y": 313,
+     "max": 2,
+     "row": 3,
+     "col": 2,
+     "v": 0.8,
+     "needs": [
+      [
+       "tame_beast"
+      ]
+     ]
+    },
+    {
+     "key": "frenzy_hunter",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 0.75,
+     "needs": [
+      [
+       "tame_beast"
+      ]
+     ]
+    },
+    {
+     "key": "bestial_discipline",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.2
+    },
+    {
+     "key": "intimidation",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.06
+    },
+    {
+     "key": "ferocious_inspiration",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.03,
+     "needs": [
+      [
+       "frenzy_hunter"
+      ]
+     ]
+    },
+    {
+     "key": "bestial_wrath",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 1.0,
+     "needs": [
+      [
+       "frenzy_hunter"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "tame_beast",
+     "frenzy_hunter"
+    ],
+    [
+     "frenzy_hunter",
+     "bestial_wrath"
+    ]
+   ]
+  },
+  "marksmanship": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "lethal_shots",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.01
+    },
+    {
+     "key": "efficiency",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.015
+    },
+    {
+     "key": "imp_arcane_shot",
+     "x": 55,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 0,
+     "v": 0.06
+    },
+    {
+     "key": "imp_serpent_sting",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.08
+    },
+    {
+     "key": "piercing_shots",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.8
+    },
+    {
+     "key": "mortal_shots",
+     "x": 271,
+     "y": 223,
+     "max": 5,
+     "row": 2,
+     "col": 2,
+     "v": 0.06
+    },
+    {
+     "key": "ranged_spec",
+     "x": 55,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 0,
+     "v": 0.015
+    },
+    {
+     "key": "imp_multi_shot",
+     "x": 271,
+     "y": 313,
+     "max": 2,
+     "row": 3,
+     "col": 2,
+     "v": 1.0,
+     "needs": [
+      [
+       "piercing_shots"
+      ]
+     ]
+    },
+    {
+     "key": "rapid_fire",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 6,
+     "needs": [
+      [
+       "piercing_shots"
+      ]
+     ]
+    },
+    {
+     "key": "barrage",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.08
+    },
+    {
+     "key": "hawk_eye",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.05
+    },
+    {
+     "key": "scatter_shot",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.07,
+     "needs": [
+      [
+       "rapid_fire"
+      ]
+     ]
+    },
+    {
+     "key": "kill_shot",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 0.15,
+     "needs": [
+      [
+       "rapid_fire"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "piercing_shots",
+     "rapid_fire"
+    ],
+    [
+     "rapid_fire",
+     "kill_shot"
+    ]
+   ]
+  },
+  "survival": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "monster_slaying",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.03
+    },
+    {
+     "key": "deflection_hunter",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.01
+    },
+    {
+     "key": "clever_traps",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.1
+    },
+    {
+     "key": "survivalist",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.02
+    },
+    {
+     "key": "entrapment",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.5
+    },
+    {
+     "key": "savage_strikes",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.012
+    },
+    {
+     "key": "trap_mastery",
+     "x": 55,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 0,
+     "v": 0.08
+    },
+    {
+     "key": "surefooted",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.03,
+     "needs": [
+      [
+       "entrapment"
+      ]
+     ]
+    },
+    {
+     "key": "explosive_ammo",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 0.2,
+     "needs": [
+      [
+       "entrapment"
+      ]
+     ]
+    },
+    {
+     "key": "killer_instinct",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.08
+    },
+    {
+     "key": "lightning_reflexes",
+     "x": 55,
+     "y": 492,
+     "max": 5,
+     "row": 5,
+     "col": 0,
+     "v": 0.02
+    },
+    {
+     "key": "counterattack",
+     "x": 271,
+     "y": 492,
+     "max": 2,
+     "row": 5,
+     "col": 2,
+     "v": 0.15,
+     "needs": [
+      [
+       "explosive_ammo"
+      ]
+     ]
+    },
+    {
+     "key": "wyvern_sting",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 5.0,
+     "needs": [
+      [
+       "explosive_ammo"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "entrapment",
+     "explosive_ammo"
+    ],
+    [
+     "explosive_ammo",
+     "wyvern_sting"
+    ]
+   ]
+  }
+ },
+ "rogue": {
+  "assassination": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "imp_eviscerate",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.08
+    },
+    {
+     "key": "malice",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.01
+    },
+    {
+     "key": "ruthlessness",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.1
+    },
+    {
+     "key": "murder",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.04
+    },
+    {
+     "key": "deadly_poison",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.4
+    },
+    {
+     "key": "lethality",
+     "x": 271,
+     "y": 223,
+     "max": 5,
+     "row": 2,
+     "col": 2,
+     "v": 0.08
+    },
+    {
+     "key": "imp_poisons",
+     "x": 55,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 0,
+     "v": 0.1
+    },
+    {
+     "key": "vile_poisons",
+     "x": 271,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 2,
+     "v": 0.1,
+     "needs": [
+      [
+       "deadly_poison"
+      ]
+     ]
+    },
+    {
+     "key": "mutilate",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 1.0,
+     "needs": [
+      [
+       "deadly_poison"
+      ]
+     ]
+    },
+    {
+     "key": "seal_fate",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.03
+    },
+    {
+     "key": "vigor",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.6
+    },
+    {
+     "key": "remorseless",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.04,
+     "needs": [
+      [
+       "mutilate"
+      ]
+     ]
+    },
+    {
+     "key": "toxic_bloom",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 0.15,
+     "needs": [
+      [
+       "mutilate"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "deadly_poison",
+     "mutilate"
+    ],
+    [
+     "mutilate",
+     "toxic_bloom"
+    ]
+   ]
+  },
+  "combat": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "precision_rogue",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.01
+    },
+    {
+     "key": "lightning_reflexes_rogue",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.01
+    },
+    {
+     "key": "imp_sinister",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.1
+    },
+    {
+     "key": "endurance_rogue",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.015
+    },
+    {
+     "key": "blade_flurry_talent",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.25
+    },
+    {
+     "key": "dual_wield_rogue",
+     "x": 271,
+     "y": 223,
+     "max": 5,
+     "row": 2,
+     "col": 2,
+     "v": 0.02
+    },
+    {
+     "key": "sword_spec_rogue",
+     "x": 55,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 0,
+     "v": 0.012
+    },
+    {
+     "key": "weapon_expertise",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.03,
+     "needs": [
+      [
+       "blade_flurry_talent"
+      ]
+     ]
+    },
+    {
+     "key": "adrenaline",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 20,
+     "needs": [
+      [
+       "blade_flurry_talent"
+      ]
+     ]
+    },
+    {
+     "key": "aggression",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.04
+    },
+    {
+     "key": "imp_slice_dice",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.15
+    },
+    {
+     "key": "riposte",
+     "x": 271,
+     "y": 492,
+     "max": 2,
+     "row": 5,
+     "col": 2,
+     "v": 0.12,
+     "needs": [
+      [
+       "adrenaline"
+      ]
+     ]
+    },
+    {
+     "key": "killing_spree",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 1.0,
+     "needs": [
+      [
+       "adrenaline"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "blade_flurry_talent",
+     "adrenaline"
+    ],
+    [
+     "adrenaline",
+     "killing_spree"
+    ]
+   ]
+  },
+  "subtlety": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "master_deception",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.015
+    },
+    {
+     "key": "opportunity",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.05
+    },
+    {
+     "key": "elusiveness",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.012
+    },
+    {
+     "key": "initiative",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.06
+    },
+    {
+     "key": "cheat_death",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 150.0
+    },
+    {
+     "key": "imp_ambush",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.08
+    },
+    {
+     "key": "serrated_blades",
+     "x": 55,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 0,
+     "v": 0.06
+    },
+    {
+     "key": "setup",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.08,
+     "needs": [
+      [
+       "cheat_death"
+      ]
+     ]
+    },
+    {
+     "key": "preparation",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 6.0,
+     "needs": [
+      [
+       "cheat_death"
+      ]
+     ]
+    },
+    {
+     "key": "dirty_deeds",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.08
+    },
+    {
+     "key": "deadliness",
+     "x": 55,
+     "y": 492,
+     "max": 5,
+     "row": 5,
+     "col": 0,
+     "v": 0.02
+    },
+    {
+     "key": "heightened_senses",
+     "x": 271,
+     "y": 492,
+     "max": 2,
+     "row": 5,
+     "col": 2,
+     "v": 0.04,
+     "needs": [
+      [
+       "preparation"
+      ]
+     ]
+    },
+    {
+     "key": "shadow_dance",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 0.2,
+     "needs": [
+      [
+       "preparation"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "cheat_death",
+     "preparation"
+    ],
+    [
+     "preparation",
+     "shadow_dance"
+    ]
+   ]
+  }
+ },
+ "priest": {
+  "discipline": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "unbreakable_will",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.008
+    },
+    {
+     "key": "wand_spec",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.04
+    },
+    {
+     "key": "imp_pw_shield",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.2
+    },
+    {
+     "key": "martyrdom",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.015
+    },
+    {
+     "key": "divine_aegis",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.1
+    },
+    {
+     "key": "mental_agility",
+     "x": 271,
+     "y": 223,
+     "max": 5,
+     "row": 2,
+     "col": 2,
+     "v": 0.015
+    },
+    {
+     "key": "meditation",
+     "x": 55,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 0,
+     "v": 0.4
+    },
+    {
+     "key": "mental_strength",
+     "x": 271,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 2,
+     "v": 0.02,
+     "needs": [
+      [
+       "divine_aegis"
+      ]
+     ]
+    },
+    {
+     "key": "rapture",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 1.0,
+     "needs": [
+      [
+       "divine_aegis"
+      ]
+     ]
+    },
+    {
+     "key": "force_of_will",
+     "x": 271,
+     "y": 402,
+     "max": 5,
+     "row": 4,
+     "col": 2,
+     "v": 0.008
+    },
+    {
+     "key": "silent_resolve",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.08
+    },
+    {
+     "key": "imp_inner_fire",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.1,
+     "needs": [
+      [
+       "rapture"
+      ]
+     ]
+    },
+    {
+     "key": "penance",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "needs": [
+      [
+       "rapture"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "divine_aegis",
+     "rapture"
+    ],
+    [
+     "rapture",
+     "penance"
+    ]
+   ]
+  },
+  "holy": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "holy_spec",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.008
+    },
+    {
+     "key": "imp_renew",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.1
+    },
+    {
+     "key": "divine_fury",
+     "x": 55,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 0,
+     "v": 0.03
+    },
+    {
+     "key": "holy_reach",
+     "x": 271,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 2,
+     "v": 0.1
+    },
+    {
+     "key": "holy_nova_talent",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 24.0
+    },
+    {
+     "key": "inspiration",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.002
+    },
+    {
+     "key": "searing_light",
+     "x": 55,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 0,
+     "v": 0.05
+    },
+    {
+     "key": "spiritual_guidance",
+     "x": 271,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 2,
+     "v": 0.015,
+     "needs": [
+      [
+       "holy_nova_talent"
+      ]
+     ]
+    },
+    {
+     "key": "holy_fire_talent",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 0.3,
+     "needs": [
+      [
+       "holy_nova_talent"
+      ]
+     ]
+    },
+    {
+     "key": "spiritual_healing",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.12
+    },
+    {
+     "key": "blessed_recovery",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.02
+    },
+    {
+     "key": "holy_concentration",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.02,
+     "needs": [
+      [
+       "holy_fire_talent"
+      ]
+     ]
+    },
+    {
+     "key": "chastise",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 1.0,
+     "needs": [
+      [
+       "holy_fire_talent"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "holy_nova_talent",
+     "holy_fire_talent"
+    ],
+    [
+     "holy_fire_talent",
+     "chastise"
+    ]
+   ]
+  },
+  "shadow": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "spirit_tap",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.5
+    },
+    {
+     "key": "blackout",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.02
+    },
+    {
+     "key": "imp_swp",
+     "x": 55,
+     "y": 134,
+     "max": 2,
+     "row": 1,
+     "col": 0,
+     "v": 0.15
+    },
+    {
+     "key": "shadow_focus",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.01
+    },
+    {
+     "key": "shadow_weaving",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.005
+    },
+    {
+     "key": "imp_mind_blast",
+     "x": 271,
+     "y": 223,
+     "max": 5,
+     "row": 2,
+     "col": 2,
+     "v": 0.06
+    },
+    {
+     "key": "darkness",
+     "x": 55,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 0,
+     "v": 0.02
+    },
+    {
+     "key": "imp_psychic_scream",
+     "x": 271,
+     "y": 313,
+     "max": 2,
+     "row": 3,
+     "col": 2,
+     "v": 0.12,
+     "needs": [
+      [
+       "shadow_weaving"
+      ]
+     ]
+    },
+    {
+     "key": "shadowy_apparitions",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 0.04,
+     "needs": [
+      [
+       "shadow_weaving"
+      ]
+     ]
+    },
+    {
+     "key": "shadow_reach",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.1
+    },
+    {
+     "key": "shadow_power",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.06
+    },
+    {
+     "key": "imp_vampiric",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.005,
+     "needs": [
+      [
+       "shadowy_apparitions"
+      ]
+     ]
+    },
+    {
+     "key": "shadowform",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 0.04,
+     "needs": [
+      [
+       "shadowy_apparitions"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "shadow_weaving",
+     "shadowy_apparitions"
+    ],
+    [
+     "shadowy_apparitions",
+     "shadowform"
+    ]
+   ]
+  }
+ },
+ "shaman": {
+  "elemental": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "convection",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.015
+    },
+    {
+     "key": "concussion",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.04
+    },
+    {
+     "key": "earths_grasp",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.02
+    },
+    {
+     "key": "call_of_flame",
+     "x": 271,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 2,
+     "v": 0.1
+    },
+    {
+     "key": "lightning_overload",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.4
+    },
+    {
+     "key": "reverberation",
+     "x": 271,
+     "y": 223,
+     "max": 5,
+     "row": 2,
+     "col": 2,
+     "v": 0.06
+    },
+    {
+     "key": "call_of_thunder",
+     "x": 55,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 0,
+     "v": 0.02
+    },
+    {
+     "key": "imp_fire_totems",
+     "x": 271,
+     "y": 313,
+     "max": 2,
+     "row": 3,
+     "col": 2,
+     "v": 0.1,
+     "needs": [
+      [
+       "lightning_overload"
+      ]
+     ]
+    },
+    {
+     "key": "elemental_fury",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 3.0,
+     "needs": [
+      [
+       "lightning_overload"
+      ]
+     ]
+    },
+    {
+     "key": "lightning_mastery",
+     "x": 271,
+     "y": 402,
+     "max": 5,
+     "row": 4,
+     "col": 2,
+     "v": 0.07
+    },
+    {
+     "key": "storm_reach",
+     "x": 55,
+     "y": 492,
+     "max": 2,
+     "row": 5,
+     "col": 0,
+     "v": 0.2
+    },
+    {
+     "key": "elemental_devastation",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.12,
+     "needs": [
+      [
+       "elemental_fury"
+      ]
+     ]
+    },
+    {
+     "key": "elemental_mastery",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 3.0,
+     "needs": [
+      [
+       "elemental_fury"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "lightning_overload",
+     "elemental_fury"
+    ],
+    [
+     "elemental_fury",
+     "elemental_mastery"
+    ]
+   ]
+  },
+  "enhancement": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "enh_thundering_strikes",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.015
+    },
+    {
+     "key": "enh_earthen_bulwark",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.03
+    },
+    {
+     "key": "enh_resonant_shocks",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "vs": [
+      0.1,
+      0.2,
+      0.3
+     ]
+    },
+    {
+     "key": "enh_shattering_elements",
+     "x": 271,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 2,
+     "v": 0.04
+    },
+    {
+     "key": "rockbiter_initiation",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1
+    },
+    {
+     "key": "enh_windfury_weapon",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "vs": [
+      0.1,
+      0.18,
+      0.25
+     ],
+     "last": ", or a 12.5% chance to strike three additional times"
+    },
+    {
+     "key": "enh_flametongue_weapon",
+     "x": 55,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 0,
+     "v": 0.05,
+     "v2": 0.1,
+     "v2s": [
+      0.1,
+      0.2,
+      0.5
+     ]
+    },
+    {
+     "key": "enh_frostbrand_weapon",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.1,
+     "needs": [
+      [
+       "rockbiter_initiation"
+      ]
+     ]
+    },
+    {
+     "key": "enh_unleashed_weapons",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "needs": [
+      [
+       "rockbiter_initiation"
+      ]
+     ]
+    },
+    {
+     "key": "enh_ancestral_fortitude",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "vs": [
+      8,
+      6,
+      4
+     ]
+    },
+    {
+     "key": "enh_flurry",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.06
+    },
+    {
+     "key": "enh_sweeping_storm",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 1.0,
+     "vs": [
+      1,
+      2,
+      2
+     ],
+     "last": ", and Stormstrike and Windfury deal 20% more damage",
+     "needs": [
+      [
+       "enh_unleashed_weapons"
+      ]
+     ]
+    },
+    {
+     "key": "enh_stormbound_echoes",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 0.05,
+     "needs": [
+      [
+       "enh_unleashed_weapons"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "rockbiter_initiation",
+     "enh_unleashed_weapons"
+    ],
+    [
+     "enh_unleashed_weapons",
+     "enh_stormbound_echoes"
+    ]
+   ]
+  },
+  "restoration": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "imp_healing_wave",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.06
+    },
+    {
+     "key": "tidal_focus",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.4
+    },
+    {
+     "key": "totemic_focus",
+     "x": 55,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 0,
+     "v": 0.03
+    },
+    {
+     "key": "natures_guidance",
+     "x": 271,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 2,
+     "v": 0.012
+    },
+    {
+     "key": "twin_totems",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 1.0
+    },
+    {
+     "key": "restorative_totems",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.06
+    },
+    {
+     "key": "tidal_mastery",
+     "x": 55,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 0,
+     "v": 0.02
+    },
+    {
+     "key": "healing_way",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.15,
+     "needs": [
+      [
+       "twin_totems"
+      ]
+     ]
+    },
+    {
+     "key": "reincarnation",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 120.0,
+     "needs": [
+      [
+       "twin_totems"
+      ]
+     ]
+    },
+    {
+     "key": "purification",
+     "x": 271,
+     "y": 402,
+     "max": 5,
+     "row": 4,
+     "col": 2,
+     "v": 0.02
+    },
+    {
+     "key": "totemic_mastery",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.1
+    },
+    {
+     "key": "ancestral_healing",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.012,
+     "needs": [
+      [
+       "reincarnation"
+      ]
+     ]
+    },
+    {
+     "key": "totemic_call",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 14.0,
+     "needs": [
+      [
+       "reincarnation"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "twin_totems",
+     "reincarnation"
+    ],
+    [
+     "reincarnation",
+     "totemic_call"
+    ]
+   ]
+  }
+ },
+ "mage": {
+  "arcane": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "arcane_focus",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.05
+    },
+    {
+     "key": "arcane_subtlety",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.08
+    },
+    {
+     "key": "imp_arcane_explosion",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.12
+    },
+    {
+     "key": "magic_absorption",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.04
+    },
+    {
+     "key": "arcane_concentration",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.3
+    },
+    {
+     "key": "arcane_meditation",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.6
+    },
+    {
+     "key": "arcane_mind",
+     "x": 55,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 0,
+     "v": 0.025
+    },
+    {
+     "key": "imp_blink",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.03,
+     "needs": [
+      [
+       "arcane_concentration"
+      ]
+     ]
+    },
+    {
+     "key": "presence_of_mind",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 2.0,
+     "needs": [
+      [
+       "arcane_concentration"
+      ]
+     ]
+    },
+    {
+     "key": "arcane_instability",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.02
+    },
+    {
+     "key": "arcane_fortitude",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.025
+    },
+    {
+     "key": "arcane_reach",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.025,
+     "needs": [
+      [
+       "presence_of_mind"
+      ]
+     ]
+    },
+    {
+     "key": "arcane_power",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 0.2,
+     "needs": [
+      [
+       "presence_of_mind"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "arcane_concentration",
+     "presence_of_mind"
+    ],
+    [
+     "presence_of_mind",
+     "arcane_power"
+    ]
+   ]
+  },
+  "fire": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "imp_fireball",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.04
+    },
+    {
+     "key": "impact",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.02
+    },
+    {
+     "key": "flame_throwing",
+     "x": 55,
+     "y": 134,
+     "max": 2,
+     "row": 1,
+     "col": 0,
+     "v": 0.06
+    },
+    {
+     "key": "imp_flamestrike",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.06
+    },
+    {
+     "key": "ignite",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.8
+    },
+    {
+     "key": "incinerate",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.12
+    },
+    {
+     "key": "master_elements",
+     "x": 55,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 0,
+     "v": 0.08
+    },
+    {
+     "key": "critical_mass",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.015,
+     "needs": [
+      [
+       "ignite"
+      ]
+     ]
+    },
+    {
+     "key": "hot_streak",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "needs": [
+      [
+       "ignite"
+      ]
+     ]
+    },
+    {
+     "key": "fire_power",
+     "x": 271,
+     "y": 402,
+     "max": 5,
+     "row": 4,
+     "col": 2,
+     "v": 0.04
+    },
+    {
+     "key": "burning_soul",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.03
+    },
+    {
+     "key": "imp_blast_wave",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.08,
+     "needs": [
+      [
+       "hot_streak"
+      ]
+     ]
+    },
+    {
+     "key": "pyroclasm",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 0.25,
+     "needs": [
+      [
+       "hot_streak"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "ignite",
+     "hot_streak"
+    ],
+    [
+     "hot_streak",
+     "pyroclasm"
+    ]
+   ]
+  },
+  "frost": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "frost_warding",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.01
+    },
+    {
+     "key": "imp_frostbolt",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.04
+    },
+    {
+     "key": "elemental_precision",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.02
+    },
+    {
+     "key": "ice_shards",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.06
+    },
+    {
+     "key": "frostbite",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.4
+    },
+    {
+     "key": "piercing_ice",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.05
+    },
+    {
+     "key": "shatter",
+     "x": 55,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 0,
+     "v": 0.05
+    },
+    {
+     "key": "arctic_reach",
+     "x": 271,
+     "y": 313,
+     "max": 2,
+     "row": 3,
+     "col": 2,
+     "v": 0.1,
+     "needs": [
+      [
+       "frostbite"
+      ]
+     ]
+    },
+    {
+     "key": "splitting_ice",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 1.0,
+     "needs": [
+      [
+       "frostbite"
+      ]
+     ]
+    },
+    {
+     "key": "frost_channeling",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.025
+    },
+    {
+     "key": "permafrost",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.03
+    },
+    {
+     "key": "imp_ice_barrier",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.2,
+     "needs": [
+      [
+       "splitting_ice"
+      ]
+     ]
+    },
+    {
+     "key": "water_elemental",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 8.0,
+     "needs": [
+      [
+       "splitting_ice"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "frostbite",
+     "splitting_ice"
+    ],
+    [
+     "splitting_ice",
+     "water_elemental"
+    ]
+   ]
+  }
+ },
+ "warlock": {
+  "affliction": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "suppression",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.05
+    },
+    {
+     "key": "imp_corruption",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.04
+    },
+    {
+     "key": "imp_coa",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.05
+    },
+    {
+     "key": "imp_drain_life",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.08
+    },
+    {
+     "key": "nightfall",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.4
+    },
+    {
+     "key": "dark_pact",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.05
+    },
+    {
+     "key": "grim_reach",
+     "x": 55,
+     "y": 313,
+     "max": 1,
+     "row": 3,
+     "col": 0,
+     "v": 1.0
+    },
+    {
+     "key": "shadow_mastery",
+     "x": 271,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 2,
+     "v": 0.03,
+     "needs": [
+      [
+       "nightfall"
+      ]
+     ]
+    },
+    {
+     "key": "contagion",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "needs": [
+      [
+       "nightfall"
+      ]
+     ]
+    },
+    {
+     "key": "amplify_curse",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.08
+    },
+    {
+     "key": "siphon_life",
+     "x": 55,
+     "y": 492,
+     "max": 1,
+     "row": 5,
+     "col": 0,
+     "v": 0.01
+    },
+    {
+     "key": "fel_concentration",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.06,
+     "needs": [
+      [
+       "contagion"
+      ]
+     ]
+    },
+    {
+     "key": "seed_of_corruption",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 0.03,
+     "needs": [
+      [
+       "contagion"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "nightfall",
+     "contagion"
+    ],
+    [
+     "contagion",
+     "seed_of_corruption"
+    ]
+   ]
+  },
+  "demonology": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "demonic_familiar",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.04,
+     "sup": 0.01
+    },
+    {
+     "key": "demonic_embrace",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.04
+    },
+    {
+     "key": "fel_stamina",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.025
+    },
+    {
+     "key": "unholy_power",
+     "x": 379,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 3,
+     "v": 0.05,
+     "needs": [
+      [
+       "demonic_familiar"
+      ]
+     ]
+    },
+    {
+     "key": "soul_devourer",
+     "x": 55,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 0,
+     "v": 0.005,
+     "sup": 0.02,
+     "needs": [
+      [
+       "demonic_familiar"
+      ]
+     ],
+     "excl": [
+      "soul_link"
+     ]
+    },
+    {
+     "key": "soul_link",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.05,
+     "sup": 0.01,
+     "needs": [
+      [
+       "demonic_familiar"
+      ]
+     ],
+     "excl": [
+      "soul_devourer"
+     ]
+    },
+    {
+     "key": "felfire_training",
+     "x": 379,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 3,
+     "v": 0.05
+    },
+    {
+     "key": "master_demonologist",
+     "x": 379,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 3,
+     "v": 0.03,
+     "needs": [
+      [
+       "soul_devourer"
+      ]
+     ]
+    },
+    {
+     "key": "legion_gate",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 16.0,
+     "sup": 0.5,
+     "needs": [
+      [
+       "soul_devourer",
+       "soul_link"
+      ]
+     ]
+    },
+    {
+     "key": "demonic_supremacy",
+     "x": 379,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 3,
+     "v": 1.0
+    },
+    {
+     "key": "summon_infernal",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.05
+    },
+    {
+     "key": "summon_doomguard",
+     "x": 379,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 3,
+     "v": 1.0,
+     "needs": [
+      [
+       "legion_gate"
+      ]
+     ]
+    },
+    {
+     "key": "pact_of_the_annihilan",
+     "x": 55,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 0,
+     "v": 20.0,
+     "needs": [
+      [
+       "legion_gate"
+      ]
+     ],
+     "excl": [
+      "butcher"
+     ]
+    },
+    {
+     "key": "butcher",
+     "x": 271,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 2,
+     "v": 20.0,
+     "needs": [
+      [
+       "legion_gate"
+      ]
+     ],
+     "excl": [
+      "pact_of_the_annihilan"
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "demonic_familiar",
+     "soul_devourer"
+    ],
+    [
+     "demonic_familiar",
+     "soul_link"
+    ],
+    [
+     "soul_devourer",
+     "legion_gate"
+    ],
+    [
+     "soul_link",
+     "legion_gate"
+    ],
+    [
+     "legion_gate",
+     "pact_of_the_annihilan"
+    ],
+    [
+     "legion_gate",
+     "butcher"
+    ]
+   ]
+  },
+  "destruction": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "imp_shadow_bolt",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.05
+    },
+    {
+     "key": "cataclysm",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.015
+    },
+    {
+     "key": "intensity",
+     "x": 55,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 0,
+     "v": 0.04
+    },
+    {
+     "key": "aftermath",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.05,
+     "v2": 0.03
+    },
+    {
+     "key": "shadowburn",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.15
+    },
+    {
+     "key": "imp_searing_pain",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.08
+    },
+    {
+     "key": "destructive_reach",
+     "x": 55,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 0,
+     "v": 0.08
+    },
+    {
+     "key": "devastation",
+     "x": 271,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 2,
+     "v": 0.01,
+     "needs": [
+      [
+       "shadowburn"
+      ]
+     ]
+    },
+    {
+     "key": "conflagrate",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 0.15,
+     "needs": [
+      [
+       "shadowburn"
+      ]
+     ]
+    },
+    {
+     "key": "emberstorm",
+     "x": 271,
+     "y": 402,
+     "max": 5,
+     "row": 4,
+     "col": 2,
+     "v": 0.03
+    },
+    {
+     "key": "ruin",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.08
+    },
+    {
+     "key": "bane",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.07,
+     "needs": [
+      [
+       "conflagrate"
+      ]
+     ]
+    },
+    {
+     "key": "rain_of_chaos",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 13.0,
+     "needs": [
+      [
+       "conflagrate"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "shadowburn",
+     "conflagrate"
+    ],
+    [
+     "conflagrate",
+     "rain_of_chaos"
+    ]
+   ]
+  }
+ },
+ "druid": {
+  "balance": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "imp_wrath",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.04
+    },
+    {
+     "key": "natures_grasp",
+     "x": 271,
+     "y": 45,
+     "max": 3,
+     "row": 0,
+     "col": 2,
+     "v": 0.06
+    },
+    {
+     "key": "imp_moonfire",
+     "x": 55,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 0,
+     "v": 0.08
+    },
+    {
+     "key": "natural_weapons",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.025
+    },
+    {
+     "key": "omen_of_clarity",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.18
+    },
+    {
+     "key": "vengeance_druid",
+     "x": 271,
+     "y": 223,
+     "max": 5,
+     "row": 2,
+     "col": 2,
+     "v": 0.08
+    },
+    {
+     "key": "imp_starfire",
+     "x": 55,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 0,
+     "v": 0.08
+    },
+    {
+     "key": "moonglow",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.03,
+     "needs": [
+      [
+       "omen_of_clarity"
+      ]
+     ]
+    },
+    {
+     "key": "starfall",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 4.0,
+     "needs": [
+      [
+       "omen_of_clarity"
+      ]
+     ]
+    },
+    {
+     "key": "imp_hurricane",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.1
+    },
+    {
+     "key": "moonfury",
+     "x": 55,
+     "y": 492,
+     "max": 5,
+     "row": 5,
+     "col": 0,
+     "v": 0.03
+    },
+    {
+     "key": "natures_reach",
+     "x": 271,
+     "y": 492,
+     "max": 2,
+     "row": 5,
+     "col": 2,
+     "v": 0.02,
+     "needs": [
+      [
+       "starfall"
+      ]
+     ]
+    },
+    {
+     "key": "force_of_nature",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "needs": [
+      [
+       "starfall"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "omen_of_clarity",
+     "starfall"
+    ],
+    [
+     "starfall",
+     "force_of_nature"
+    ]
+   ]
+  },
+  "feralcombat": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "ferocity_druid",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.1
+    },
+    {
+     "key": "feral_aggression",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.0015
+    },
+    {
+     "key": "feral_instinct",
+     "x": 55,
+     "y": 134,
+     "max": 3,
+     "row": 1,
+     "col": 0,
+     "v": 0.05
+    },
+    {
+     "key": "brutal_impact",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.1
+    },
+    {
+     "key": "rake",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 1.0
+    },
+    {
+     "key": "sharpened_claws",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.015
+    },
+    {
+     "key": "predatory_strikes",
+     "x": 55,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 0,
+     "v": 0.1
+    },
+    {
+     "key": "thick_hide",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.025,
+     "needs": [
+      [
+       "rake"
+      ]
+     ]
+    },
+    {
+     "key": "blood_frenzy",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 1.0,
+     "needs": [
+      [
+       "rake"
+      ]
+     ]
+    },
+    {
+     "key": "savage_fury",
+     "x": 271,
+     "y": 402,
+     "max": 3,
+     "row": 4,
+     "col": 2,
+     "v": 0.15
+    },
+    {
+     "key": "heart_of_wild",
+     "x": 55,
+     "y": 492,
+     "max": 5,
+     "row": 5,
+     "col": 0,
+     "v": 0.035
+    },
+    {
+     "key": "primal_fury",
+     "x": 271,
+     "y": 492,
+     "max": 2,
+     "row": 5,
+     "col": 2,
+     "v": 0.005,
+     "needs": [
+      [
+       "blood_frenzy"
+      ]
+     ]
+    },
+    {
+     "key": "leader_of_pack",
+     "x": 55,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 0,
+     "v": 3.0,
+     "needs": [
+      [
+       "blood_frenzy"
+      ]
+     ]
+    },
+    {
+     "key": "cat_form",
+     "x": 271,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 2,
+     "v": 0.1,
+     "needs": [
+      [
+       "blood_frenzy"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "rake",
+     "blood_frenzy"
+    ],
+    [
+     "blood_frenzy",
+     "leader_of_pack"
+    ],
+    [
+     "blood_frenzy",
+     "cat_form"
+    ]
+   ]
+  },
+  "restoration": {
+   "w": 432,
+   "h": 623,
+   "size": 50,
+   "cells": [
+    {
+     "key": "imp_motw",
+     "x": 163,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 1,
+     "v": 0.02
+    },
+    {
+     "key": "furor",
+     "x": 271,
+     "y": 45,
+     "max": 5,
+     "row": 0,
+     "col": 2,
+     "v": 0.6
+    },
+    {
+     "key": "imp_healing_touch",
+     "x": 55,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 0,
+     "v": 0.08
+    },
+    {
+     "key": "natures_focus",
+     "x": 271,
+     "y": 134,
+     "max": 5,
+     "row": 1,
+     "col": 2,
+     "v": 0.02
+    },
+    {
+     "key": "swiftmend",
+     "x": 163,
+     "y": 223,
+     "max": 1,
+     "row": 2,
+     "col": 1,
+     "v": 0.4
+    },
+    {
+     "key": "reflection",
+     "x": 271,
+     "y": 223,
+     "max": 3,
+     "row": 2,
+     "col": 2,
+     "v": 0.6
+    },
+    {
+     "key": "tranquil_spirit",
+     "x": 55,
+     "y": 313,
+     "max": 5,
+     "row": 3,
+     "col": 0,
+     "v": 0.035
+    },
+    {
+     "key": "imp_rejuvenation",
+     "x": 271,
+     "y": 313,
+     "max": 3,
+     "row": 3,
+     "col": 2,
+     "v": 0.08,
+     "needs": [
+      [
+       "swiftmend"
+      ]
+     ]
+    },
+    {
+     "key": "tranquility",
+     "x": 163,
+     "y": 402,
+     "max": 1,
+     "row": 4,
+     "col": 1,
+     "v": 3.0,
+     "needs": [
+      [
+       "swiftmend"
+      ]
+     ]
+    },
+    {
+     "key": "gift_of_nature",
+     "x": 271,
+     "y": 402,
+     "max": 5,
+     "row": 4,
+     "col": 2,
+     "v": 0.08
+    },
+    {
+     "key": "imp_tranquility",
+     "x": 55,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 0,
+     "v": 0.015
+    },
+    {
+     "key": "natural_shapeshifter",
+     "x": 271,
+     "y": 492,
+     "max": 3,
+     "row": 5,
+     "col": 2,
+     "v": 0.08,
+     "needs": [
+      [
+       "tranquility"
+      ]
+     ]
+    },
+    {
+     "key": "tree_of_life",
+     "x": 163,
+     "y": 580,
+     "max": 1,
+     "row": 6,
+     "col": 1,
+     "v": 0.2,
+     "needs": [
+      [
+       "tranquility"
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    [
+     "swiftmend",
+     "tranquility"
+    ],
+    [
+     "tranquility",
+     "tree_of_life"
+    ]
+   ]
+  }
+ }
+}

@@ -20,6 +20,11 @@ services:
     build:
       context: .
       dockerfile: docker/forge-web.Dockerfile
+  asbuilder:
+    image: survivorsforge/forge-asbuilder:local
+    build:
+      context: .
+      dockerfile: docker/forge-asbuilder.Dockerfile
   grafana:
     image: survivorsforge/forge-grafana:local
     build:

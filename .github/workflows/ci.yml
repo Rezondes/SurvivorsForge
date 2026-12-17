@@ -86,6 +86,8 @@ jobs:
         run: POSTGRES_PASSWORD=ci docker compose -f compose.yaml -f compose.local.yaml --profile monitoring build grafana
       - name: Build the website image
         run: POSTGRES_PASSWORD=ci docker compose -f compose.yaml -f compose.local.yaml build web
+      - name: Build the ASBuilder image
+        run: POSTGRES_PASSWORD=ci docker compose -f compose.yaml -f compose.local.yaml build asbuilder
       - name: Build and smoke-test the API stack
         run: bash scripts/compose-smoke.sh
 
