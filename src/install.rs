@@ -203,9 +203,11 @@ pub fn park_into(dir: &Path) -> impl FnMut(&Path) -> Result<()> + '_ {
 }
 
 /// Moves the folders parked in `dir` back into the AddOns folder. Refuses, moving nothing, when
-/// one of them is there again (installed anew meanwhile).
+/// one of them is there again (installed anew meanwhile). Returns the names sorted: `read_dir`
+/// has no fixed order (on ext4 it follows a hash of the names).
 pub fn unpark(addons_dir: &Path, dir: &Path) -> Result<Vec<String>> {
-    let names: Vec<String> = std::fs::read_dir(dir)?.flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect();
+    let mut names: Vec<String> = std::fs::read_dir(dir)?.flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect();
+    names.sort();
     if let Some(back) = names.iter().find(|n| existing_folder(addons_dir, n).is_some()) {
         return Err(Error::Io(format!("{back} is in the AddOns folder again, so it stays removed")));
     }
