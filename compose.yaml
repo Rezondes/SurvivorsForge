@@ -44,6 +44,7 @@ services:
       - postgres:/var/lib/postgresql/data
     networks:
       - backend
+      - asbuilder-db
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-forge}"]
       interval: 5s
@@ -116,21 +117,53 @@ services:
       retries: 5
     restart: unless-stopped
 
-  # ASBuilder build planner under /asbuilder; its tables live in the `asbuilder` schema, which it
-  # creates on start (additions only, never drops).
-  asbuilder:
-    image: ghcr.io/rezondes/survivorsforge-asbuilder:${FORGE_VERSION:-latest}
-    env_file:
-    - path: ${FORGE_ENV_FILE:-.env}
-      required: false
+  # Gives ASBuilder its own database role `asbuilder`, which owns the `asbuilder` schema and nothing
+  # else, so it can neither read nor change Forge's tables. Runs on every `up` and changes only what
+  # is missing or different (also sets the role's password from ASBUILDER_DB_PASSWORD).
+  asbuilder-db:
+    image: postgres:17-alpine
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER:-forge}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-forge}
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:-forge}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-forge}
+      ASBUILDER_DB_PASSWORD: ${ASBUILDER_DB_PASSWORD:-}
+    # Without the password it stops with a message, and ASBuilder does not start; Forge runs on.
+    command: ["sh", "-c", "[ -n \"$$ASBUILDER_DB_PASSWORD\" ] || { echo 'set ASBUILDER_DB_PASSWORD in .env to run ASBuilder' >&2; exit 1; }; exec psql -q -v ON_ERROR_STOP=1 -f /asbuilder-db.sql"]
+    configs:
+      - source: asbuilder-db
+        target: /asbuilder-db.sql
+    user: "70:70"
     networks:
-      - backend
-      - edge
+      - asbuilder-db
     depends_on:
       postgres:
         condition: service_healthy
+    # No read_only: Compose writes the inline config into the container.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: "no"
+
+  # ASBuilder build planner under /asbuilder; its tables live in the `asbuilder` schema, which it
+  # creates on start (additions only, never drops). It gets only its own settings, not `.env`, and
+  # has networks of its own: one to Postgres, one to Caddy (with a way out, for Turnstile). It reaches
+  # no other Forge service.
+  asbuilder:
+    image: ghcr.io/rezondes/survivorsforge-asbuilder:${FORGE_VERSION:-latest}
+    environment:
+      DATABASE_URL: postgres://asbuilder:${ASBUILDER_DB_PASSWORD:-}@postgres:5432/${POSTGRES_DB:-forge}
+      ADMIN_KEY: ${ASBUILDER_ADMIN_KEY:-}
+      ASB_TRANSFER_PUBLIC_KEY: ${ASBUILDER_TRANSFER_PUBLIC_KEY:-}
+      TURNSTILE_SECRET: ${ASBUILDER_TURNSTILE_SECRET:-}
+      READ_ONLY: ${ASBUILDER_READ_ONLY:-}
+    networks:
+      - asbuilder-db
+      - asbuilder-web
+    depends_on:
+      asbuilder-db:
+        condition: service_completed_successfully
     read_only: true
     tmpfs:
       - /app/.next/cache
@@ -166,6 +199,7 @@ services:
     networks:
       edge:
         ipv4_address: ${FORGE_CADDY_IP:-10.213.17.10}
+      asbuilder-web:
     depends_on:
       - web
       - api
@@ -334,6 +368,11 @@ networks:
   # The Docker socket proxy and Alloy only.
   docker-proxy:
     internal: true
+  # ASBuilder and Postgres only.
+  asbuilder-db:
+    internal: true
+  # ASBuilder and Caddy only; not internal, so ASBuilder can reach Cloudflare Turnstile.
+  asbuilder-web:
 
 volumes:
   postgres:
@@ -348,6 +387,24 @@ volumes:
 
 # Caddy reads DOMAIN_WEB, DOMAIN_API and ACME_EMAIL from its environment (`$$` keeps Compose off them).
 configs:
+  # Run by asbuilder-db as the Postgres superuser.
+  asbuilder-db:
+    content: |
+      \set ON_ERROR_STOP on
+      \getenv pw ASBUILDER_DB_PASSWORD
+      SELECT 'CREATE ROLE asbuilder' WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'asbuilder') \gexec
+      SELECT format('ALTER ROLE asbuilder WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD %L', :'pw') \gexec
+      -- CREATE: its schema.sql starts with CREATE SCHEMA IF NOT EXISTS, which Postgres checks before "exists".
+      -- It lets the role add schemas of its own, never touch Forge's tables.
+      SELECT format('GRANT CONNECT, CREATE ON DATABASE %I TO asbuilder', current_database()) \gexec
+      CREATE SCHEMA IF NOT EXISTS asbuilder AUTHORIZATION asbuilder;
+      ALTER SCHEMA asbuilder OWNER TO asbuilder;
+      -- Tables made before the role existed (owned by the superuser) move to it; their sequences and indexes follow.
+      SELECT format('ALTER TABLE asbuilder.%I OWNER TO asbuilder', tablename) FROM pg_tables
+        WHERE schemaname = 'asbuilder' AND tableowner <> 'asbuilder' \gexec
+      SELECT format('ALTER FUNCTION asbuilder.%I(%s) OWNER TO asbuilder', p.proname, pg_get_function_identity_arguments(p.oid))
+        FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+        WHERE n.nspname = 'asbuilder' AND p.proowner <> 'asbuilder'::regrole \gexec
   caddyfile:
     content: |
       {

@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
-import { clientIp, db, fail, sameOrigin, sha } from "@/server/auth";
+import { clientIp, db, fail, ipHash, sameOrigin, sha } from "@/server/auth";
 
 // __Host- prefix (https only, no Domain, path "/") stops other subdomains from planting the cookie.
 const PROD = process.env.NODE_ENV === "production";
@@ -52,7 +52,7 @@ export async function guard(req: Request, write = false) {
 export async function audit(req: Request, action: string, detail = "") {
   try {
     const ip = clientIp(req) || "?";
-    await db()`INSERT INTO admin_log (action, detail, ip) VALUES (${action}, ${detail.slice(0, 200)}, ${sha(ip).slice(0, 12)})`;
+    await db()`INSERT INTO admin_log (action, detail, ip) VALUES (${action}, ${detail.slice(0, 200)}, ${ipHash(ip).slice(0, 12)})`;
     if (Math.random() < 0.02) await db()`DELETE FROM admin_log WHERE at < utc_now(interval '-180 days')`;
   } catch {}
 }

@@ -1,6 +1,6 @@
-// Profil birleştirme: sitedeki build'ler ile oyundan gelen profil kodu.
-// Üç yönlü karşılaştırma: `sync[id]` = o build'in iki tarafta son anlaşılan hâlinin özeti
-// (kod kopyalanırken/yapıştırılırken yazılır). İki taraf da sync'ten ayrıldıysa çakışmadır, kullanıcıya sorulur.
+// Profile merge: the builds on the site with a profile code from the game.
+// Three-way compare: `sync[id]` = digest of the build's last state both sides agreed on
+// (written when a code is copied or pasted). If both sides moved away from sync, it is a conflict and the user is asked.
 import { bodyCode, type ProfileEntry } from "@/codec";
 import { info, newBuild, type Build } from "@/lib";
 
@@ -17,7 +17,7 @@ export type Kind = "new" | "updated" | "conflict" | "deleted" | "delconflict" | 
 export type Choice = "add" | "take" | "keep" | "site" | "game" | "both" | "delete" | "restore" | "skip";
 export type Item = { id: string; kind: Kind; entry: ProfileEntry; local?: Build; choice?: Choice; options: Choice[]; note?: string };
 
-// sadece kullanıcının bakması gereken/değişecek satırlar döner; aynı olanlar sessizce geçilir
+// only rows the user must look at or that will change are returned; equal ones pass silently
 export function plan(store: Store, entries: ProfileEntry[]): { items: Item[]; same: number; siteNewer: number } {
   const items: Item[] = [];
   let same = 0, siteNewer = 0;
@@ -33,7 +33,7 @@ export function plan(store: Store, entries: ProfileEntry[]): { items: Item[]; sa
     const hi = fingerprint(e.build!);
     if (!local) {
       if (e.id in store.tomb) {
-        if (s && hi === s) continue; // oyunda değişmemiş, sitede silinmiş: silik kalsın
+        if (s && hi === s) continue; // unchanged in the game, deleted on the site: stays deleted
         items.push({ id: e.id, kind: "restore", entry: e, choice: "skip", options: ["skip", "restore"], note: "You deleted it here, but it changed in the game." });
       } else items.push({ id: e.id, kind: "new", entry: e, choice: "add", options: ["add", "skip"] });
       continue;
@@ -55,7 +55,7 @@ export function apply(store: Store, items: Item[], allEntries: ProfileEntry[]): 
   const tomb = { ...store.tomb };
   const put = (b: Build) => { const at = builds.findIndex((x) => x.id === b.id); if (at >= 0) builds[at] = b; else builds.push(b); };
   const drop = (id: string, rev: number) => { const i = builds.findIndex((b) => b.id === id); if (i >= 0) builds.splice(i, 1); tomb[id] = rev; delete sync[id]; };
-  for (const e of allEntries) if (!e.deleted && e.build) { // aynı olanlar: ortak durumu not et
+  for (const e of allEntries) if (!e.deleted && e.build) { // equal ones: note the shared state
     const l = builds.find((b) => b.id === e.id);
     if (l && fingerprint(l) === fingerprint(e.build)) sync[e.id] = fingerprint(l);
   }
@@ -70,7 +70,7 @@ export function apply(store: Store, items: Item[], allEntries: ProfileEntry[]): 
       case "site": if (l) { bump(l); sync[it.id] = fingerprint(g!); } break;
       case "both": {
         if (l) { bump(l); sync[it.id] = fingerprint(g!); }
-        const c = newBuild(g!.cls); // oyundaki sürüm yeni bir build olarak da gelir
+        const c = newBuild(g!.cls); // the game's version also arrives as a new build
         builds.push({ ...g!, id: c.id, rev: 1, name: g!.name + " (game)" });
         break;
       }
@@ -82,7 +82,7 @@ export function apply(store: Store, items: Item[], allEntries: ProfileEntry[]): 
   return { builds, sync, tomb };
 }
 
-// iki build arasındaki farkları kısa cümlelerle say
+// list the differences between two builds in short sentences
 export function diffBuilds(a: Build, b: Build): string[] {
   const out: string[] = [];
   if (a.name !== b.name) out.push(`Name: "${a.name}" / "${b.name}"`);

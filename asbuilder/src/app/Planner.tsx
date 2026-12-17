@@ -135,13 +135,13 @@ export function Icon({ item, size = 44 }: { item?: Item; size?: number }) {
   );
 }
 
-// efsanevi amulet'te yeniden yaptığı spell'in küçük ikonu (aynı amulet birkaç spell için ayrı seçenektir)
+// small icon of the spell a legendary amulet reworks (the same amulet is a separate choice per spell)
 export function Badge({ item }: { item: Item }) {
   return item.spellIc ? <span className="mini"><Icon item={{ key: item.key, name: item.spell ?? "", ic: item.spellIc }} size={20} /></span> : null;
 }
 
-// fare üstüne gelince ne verdiğini yazan kutu (oyundaki tooltip gibi)
-type TipKind = Kind | "talent" | "talentro"; // talentro: salt okunur (paylaşılan build sayfası), tıklama ipucu yok
+// box that shows what an item gives on hover (like the game's tooltip)
+type TipKind = Kind | "talent" | "talentro"; // talentro: read-only (shared build page), no click hint
 export type TipState = { item: Item; t: TipKind; x: number; y: number };
 const NAME_COLOR: Record<string, string> = { uncommon: "#5dff4a", rare: "#4f9cff", epic: "#c06bff", legendary: "#ff8c1a" };
 export function TipBox({ tip, cls }: { tip: TipState; cls: string }) {
@@ -169,7 +169,7 @@ export function TipBox({ tip, cls }: { tip: TipState; cls: string }) {
   } else {
     rows.push({ text: tx(t === "ring" ? "Ring" : "Trinket"), c: "dim" }, { text: tx(statText(item)), c: "green" });
   }
-  // kutuyu ölç; sağa ya da alta sığmıyorsa imlecin soluna / üstüne al
+  // measure the box; if it does not fit to the right or below, put it left of / above the cursor
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
   useLayoutEffect(() => {
@@ -197,7 +197,7 @@ export function TipBox({ tip, cls }: { tip: TipState; cls: string }) {
   );
 }
 
-// fare üstü kutusu durumu + öğelere yayılacak olaylar (Planner ve /b sayfası ortak kullanır)
+// hover box state plus the events spread onto items (shared by the Planner and the /b page)
 export function useTip() {
   const [tipAt, setTipAt] = useState<TipState | null>(null);
   const tp = (item: Item, t: TipKind) => ({
@@ -208,9 +208,9 @@ export function useTip() {
   return { tipAt, tp, clearTip: () => setTipAt(null) };
 }
 
-// kendi yayın/silme/oy işleminden sonra galeri CDN önbelleğini atlamak için damga (2 dk geçerli)
+// stamp to skip the gallery's CDN cache after one's own publish, delete or vote (valid 2 minutes)
 
-// kendi yayın/silme/oy işleminden sonra galeri CDN önbelleğini atlamak için damga (2 dk geçerli)
+// stamp to skip the gallery's CDN cache after one's own publish, delete or vote (valid 2 minutes)
 export const touchGallery = () => { try { sessionStorage.setItem("asb.gal", String(Date.now())); } catch {} };
 const galStamp = () => { try { const t = Number(sessionStorage.getItem("asb.gal")); return t && Date.now() - t < 120000 ? String(t) : ""; } catch { return ""; } };
 
@@ -223,8 +223,8 @@ async function copyText(text: string) {
   return ok;
 }
 
-// Talent ağaçları: seçilmeyen talent soluk, rank n/max rozetli, bağlantı çizgisi altın. Sol tık rank ekler, sağ tık bir rank
-// siler. Kural (lib.ts): satır r için üstteki satırlara 5*r puan; alttakileri bozacak puan geri alınamaz.
+// Talent trees: unpicked talents are faded, ranks show as an n/max badge, links are gold. Left click adds a rank, right click
+// removes one. Rule (lib.ts): row r needs 5*r points in the rows above; a point that would break those below cannot be removed.
 function TalentTree({ cls, tree, layout, ranks, total, set, reset, tp, say, readOnly, hot }: { hot?: string | null; readOnly?: boolean; cls: string; reset: () => void; total: number; tree: { name: string; list: { key: string; name: string; ic: number[] | null; desc: string; tier: string | null; sup?: string | null }[] }; layout: NonNullable<ReturnType<typeof treeLayout>>; ranks: Record<string, number>; set: (key: string, rank: number) => void; tp: (item: Item, t: TipKind) => object; say: (m: string) => void }) {
   const by = Object.fromEntries(tree.list.map((t) => [t.key, t]));
   const pos = Object.fromEntries(layout.cells.map((c) => [c.key, c]));
@@ -246,7 +246,7 @@ function TalentTree({ cls, tree, layout, ranks, total, set, reset, tp, say, read
           const r = ranks[c.key] ?? 0;
           const st = addState(layout, ranks, c.key);
           const locked = r === 0 && !st.unlocked;
-          // oyundaki gibi: sağlanmayan şartlar kırmızı satır olarak yazılır
+          // as in the game: unmet requirements are listed as red lines
           const needs = readOnly ? [] : [
             ...(st.pointsMet ? [] : [tf("Requires {n} points in {tree}", { n: st.need, tree: tx(tree.name) })]),
             ...st.groups.filter((g) => !g.met).map((g) => tf(g.n > 1 ? "Requires {n} ranks in {names}" : "Requires {n} rank in {names}", { n: g.n, names: g.keys.map((k) => tx(by[k]?.name ?? k)).join(` ${tx("or")} `) })),
@@ -273,7 +273,7 @@ function TalentTree({ cls, tree, layout, ranks, total, set, reset, tp, say, read
   );
 }
 
-// Alma sırası yol haritası: her puan bir ikon, sırayla sağa, sığmayınca alt satıra. Tıklayınca çubuk o puana gider.
+// Pick order road map: one icon per point, left to right, wrapping when full. A click moves the slider to that point.
 // Drag and drop only with a mouse: on touch screens it fights scrolling (the arrow buttons do the same job)
 const finePointer = () => typeof matchMedia !== "undefined" && matchMedia("(pointer: fine)").matches;
 export function useFine() {
@@ -318,14 +318,14 @@ function Roadmap({ cls, order, pos, onPick, onHot, onMove }: { cls: string; orde
 
 export function Talents({ build, cls, edit, tp, say, readOnly: ro0, compact }: { readOnly?: boolean; compact?: boolean; build: Build; cls: string; edit: (fn: (b: Build) => void) => void; tp: (item: Item, t: TipKind) => object; say: (m: string) => void }) {
   const [editing, setEditing] = useState(false);
-  const readOnly = ro0 || (compact && !editing); // küçük görünümde ağaçlar sadece gösterir, Edit ile açılır
+  const readOnly = ro0 || (compact && !editing); // in the compact view the trees only show; Edit opens them
   const ranks = parseRanks(build.talent);
   const order = fullOrder(cls, ranks, parseOrder(build.talent));
   const total = order.length, path = parsePath(build.talent);
   const [hot, setHot] = useState<string | null>(null);
-  const [at, setAt] = useState<number | null>(null); // null = bütün puanlar verilmiş (çubuk en sağda)
+  const [at, setAt] = useState<number | null>(null); // null = all points spent (slider at the far right)
   const pos = at === null || at >= total ? total : at;
-  const scrub = path && pos < total; // çubuk gerideyken ağaç sadece gösterir, düzenleme kapalı
+  const scrub = path && pos < total; // while the slider is behind, the tree only shows and editing is off
   const shown = scrub ? order.slice(0, pos).reduce<Record<string, number>>((r, k) => ({ ...r, [k]: (r[k] ?? 0) + 1 }), {}) : ranks;
   const go = (n: number) => setAt(n >= total ? null : Math.max(0, n));
   const set = (key: string, rank: number) => edit((b) => {
@@ -528,7 +528,7 @@ export default function Planner() {
   const [sel, setSel] = useState("");
   const [si, setSi] = useState(0);
   const [tab, setTab] = useState<Tab>("spell");
-  const group: Group = tab === "legend" ? "amulet" : tab; // efsanevi amulet'ler amulet yuvasını kullanır
+  const group: Group = tab === "legend" ? "amulet" : tab; // legendary amulets use the amulet slot
   const [mode, setModeState] = useState<Mode>("loadout");
   const setMode = (m: Mode) => { setModeState(m); try { sessionStorage.setItem("asb.mode", m); } catch {} };
   useEffect(() => { try { const m = sessionStorage.getItem("asb.mode") as Mode | null; if (m && ["loadout", "talents", "armory", "gallery"].includes(m)) setModeState(m); } catch {} }, []);
@@ -538,7 +538,7 @@ export default function Planner() {
   const [over, setOver] = useState("");
   const [loaded, setLoaded] = useState(false);
   const blank = useRef(newBuild(CLASSES[7].key));
-  const [draft, setDraft] = useState<Build | null>(null);   // seçili build'in kaydedilmemiş kopyası (addon'daki gibi)
+  const [draft, setDraft] = useState<Build | null>(null);   // unsaved copy of the selected build (as in the addon)
   const [origin, setOrigin] = useState("");
   const { tipAt, tp, clearTip } = useTip();
   const [sync, setSync] = useState<Record<string, string>>({});
@@ -557,7 +557,7 @@ export default function Planner() {
   const [acode, setAcode] = useState("");
   const [aerr, setAerr] = useState("");
   const [abusy, setAbusy] = useState(false);
-  const [pubs, setPubs] = useState<Record<string, string>>({}); // yerel build id -> herkese açık id (sunucudan)
+  const [pubs, setPubs] = useState<Record<string, string>>({}); // local build id -> public id (from the server)
 
   // One profile per account in this browser (plus "guest"). Signed in, the account's shared builds and its private
   // cloud backup are merged in, so the same builds show up on any computer after signing in.
@@ -569,7 +569,7 @@ export default function Planner() {
     const key = profileKey(u?.id);
     let list: Build[] = [];
     let local: Profile = { builds: [], sync: {}, tomb: {}, cloudVersion: 0 };
-    let first = true; // kayıtlı profil yoksa (ilk ziyaret) bir başlangıç build'i açılır; kayıtlı ama boş profil boş kalır
+    let first = true; // without a saved profile (first visit) a starter build opens; a saved but empty profile stays empty
     try {
       const saved = JSON.parse(localStorage.getItem(key) ?? (u ? "null" : localStorage.getItem(STORE) ?? "null"));
       if (saved) { first = false; list = saved.builds ?? []; local = { ...local, sync: saved.sync ?? {}, tomb: saved.tomb ?? {}, cloudVersion: saved.cloudVersion ?? 0 }; }
@@ -660,7 +660,8 @@ export default function Planner() {
   };
   const skipAuth = () => { try { localStorage.setItem(SKIP, "1"); } catch {} adlg.current?.close(); };
   const logout = async () => {
-    await fetch("/asbuilder/api/logout", { method: "POST" }).catch(() => {});
+    const r = await fetch("/asbuilder/api/logout", { method: "POST", headers: { "x-asb-owner": user?.id ?? "" } }).catch(() => null);
+    if (!r?.ok) { setMsg(tx("Could not log out. Reload the page and try again.")); return; }
     mark(false); setUser(null); await load(null); setMsg(tx("Logged out."));
   };
   const deleteAccount = async () => {
@@ -706,7 +707,7 @@ export default function Planner() {
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   }, []);
-  // açılan build'in kendi bağlantısı adres çubuğunda durur (henüz sunucu tarafı yok; aynı tarayıcıda seçer)
+  // the open build's own link stays in the address bar (selects it in the same browser only)
   useEffect(() => {
     if (loaded) window.history.replaceState(null, "", sel ? `?b=${sel}` : window.location.pathname);
   }, [loaded, sel]);
@@ -717,7 +718,7 @@ export default function Planner() {
   }, [msg]);
 
   const saved = builds.find((b) => b.id === sel);
-  const empty = !saved; // profilde hiç build yok: boş durum gösterilir; "blank" yalnız türleri tutmak için, hiç çizilmez
+  const empty = !saved; // no build in the profile: the empty state shows; "blank" only keeps the types happy and is never drawn
   const build = draft && draft.id === sel ? draft : saved ?? blank.current;
   const sig = (b: Build) => JSON.stringify({ ...b, rev: 0, shared: false });
   const dirty = !!(saved && draft && draft.id === sel && sig(draft) !== sig(saved));
@@ -725,7 +726,7 @@ export default function Planner() {
   const stage = build.stages[si] ?? build.stages[0];
   if (!loaded) return <main className="boot">{tx("Loading…")}</main>;
 
-  // değişiklikler taslağa gider; Save kayıtlıya yazar, Undo taslağı atar
+  // changes go to the draft; Save writes it to the saved build, Undo drops the draft
   const edit = (fn: (b: Build) => void) =>
     setDraft((prev) => { const c = structuredClone(prev && prev.id === sel ? prev : saved!); fn(c); return c; });
   const select = (id: string) => {
@@ -738,12 +739,12 @@ export default function Planner() {
     setBuilds((all) => all.map((b) => (b.id === draft.id ? { ...structuredClone(draft), rev: b.rev + 1, shared: b.shared } : b)));
     setDraft(null);
     setMsg(tf("Saved: {name}", { name: draft.name }));
-    if (pubs[draft.id]) publish(draft, false); // yayındaki build Save edilince sunucudaki kopya da güncellenir
+    if (pubs[draft.id]) publish(draft, false); // saving a shared build also updates the copy on the server
   };
   const publish = async (b: Build, first: boolean) => {
     const ts = await humanToken();
     if (ts === null) { setMsg(tx(HUMAN_FAIL)); return; }
-    const r = await fetch("/asbuilder/api/builds", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ uid: b.id, code: exportBuild(b), talent: b.talent, ...(ts ? { ts } : {}) }) }).catch(() => null);
+    const r = await fetch("/asbuilder/api/builds", { method: "POST", headers: { "Content-Type": "application/json", "x-asb-owner": user?.id ?? "" }, body: JSON.stringify({ uid: b.id, code: exportBuild(b), talent: b.talent, ...(ts ? { ts } : {}) }) }).catch(() => null);
     const d = r ? await r.json().catch(() => ({})) : {};
     if (!r) { setMsg(tx("Can't reach the server.")); return; }
     if (r.status === 401) { mark(false); setUser(null); setMsg(tx("Sign in to share builds.")); openAuth(); return; }
@@ -754,7 +755,7 @@ export default function Planner() {
     setMsg(first ? tf(dirty ? "Shared (last saved version). Public link: {link}" : "Shared. Public link: {link}", { link: `${origin}/asbuilder/b/${d.id}` }) : tx("Public build updated."));
   };
   const unpublish = async (uid: string) => {
-    const r = await fetch(`/asbuilder/api/builds/${pubs[uid]}`, { method: "DELETE" }).catch(() => null);
+    const r = await fetch(`/asbuilder/api/builds/${pubs[uid]}`, { method: "DELETE", headers: { "x-asb-owner": user?.id ?? "" } }).catch(() => null);
     if (r?.status === 503) { setMsg(tx(READ_ONLY_MSG)); return false; }
     if (!r || (!r.ok && r.status !== 404)) { setMsg(tx("Could not stop sharing.")); return false; }
     touchGallery();
@@ -772,7 +773,7 @@ export default function Planner() {
   const pubLink = pubs[build.id] ? `${origin}/asbuilder/b/${pubs[build.id]}` : "";
   const editPicks = (fn: (picks: Pick[]) => void) => edit((b) => fn(b.stages[si].picks));
 
-  // sınıfa ait (görünen) seçimler; başka sınıfın saklı spell'leri hesaba girmez
+  // the class's own (visible) picks; hidden spells of another class do not count
   const shown = stage.picks.filter((p) => GROUP[p.t] !== "spell" || !!info(cls.key, p));
   const picks = picksOf(stage.picks, group, cls.key);
   const used = countGroup(shown, group);
@@ -854,7 +855,7 @@ export default function Planner() {
   };
   const copyPrev = () => edit((b) => { if (si > 0) { b.stages[si].picks = structuredClone(b.stages[si - 1].picks); } });
 
-  // seçili build'in klonu: yeni id, rev 1, aynı içerik ve talent
+  // clone of the selected build: new id, rev 1, same content and talents
   const cloneBuild = () => {
     const c = structuredClone(build);
     c.id = newBuild(cls.key).id; c.rev = 1; c.name = `${build.name} (copy)`;
@@ -870,7 +871,7 @@ export default function Planner() {
     if (pubs[build.id]) unpublish(build.id).catch(() => {});
     setTomb((t) => ({ ...t, [build.id]: (saved?.rev ?? build.rev) + 1 }));
     const rest = builds.filter((b) => b.id !== sel);
-    setBuilds(rest); setDraft(null); setSi(0); setSel(rest[0]?.id ?? ""); // son build de silinebilir: liste boş kalır
+    setBuilds(rest); setDraft(null); setSi(0); setSel(rest[0]?.id ?? ""); // the last build can be deleted too: the list stays empty
   };
 
   const copyCode = async () => {
@@ -1094,14 +1095,14 @@ export default function Planner() {
                         {!p.ban && p.t !== "legend" && (
                           <label className="target">
                             <span>{tx(spell ? "Rank" : "Target")}</span>
-                            <input inputMode="decimal" placeholder={spell ? "max" : "—"} value={p.r || ""}
+                            <input inputMode="decimal" placeholder={spell ? "max" : "-"} value={p.r || ""}
                               onChange={(e) => { const v = Number(e.target.value.replace(",", ".")); patch(p, { r: isFinite(v) && v > 0 ? v : 0 }); }} />
                           </label>
                         )}
                         {p.t === "amulet" && hasSecondTarget(it) && (
                           <label className="target">
                             <span>{tx("2nd")}</span>
-                            <input inputMode="decimal" placeholder="—" value={p.r2 || ""}
+                            <input inputMode="decimal" placeholder="-" value={p.r2 || ""}
                               onChange={(e) => { const v = Number(e.target.value.replace(",", ".")); patch(p, { r2: isFinite(v) && v > 0 ? v : undefined }); }} />
                           </label>
                         )}

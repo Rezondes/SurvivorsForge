@@ -2,7 +2,7 @@ import game from "@/data/game.json";
 import sprite from "@/data/sprite.json";
 import talentLayout from "@/data/talent-layout.json";
 
-// Addon'daki Core.lua ile aynı model: bir seçim { t, k, r (0 = max), r2, ban, alt }.
+// Same model as Core.lua in the addon: a pick is { t, k, r (0 = max), r2, ban, alt }.
 export type Kind = "spell" | "ring" | "trinket" | "amulet" | "legend";
 export type Group = "spell" | "ring" | "trinket" | "amulet";
 export type Pick = { t: Kind; k: string; r: number; r2?: number; ban?: boolean; alt?: boolean };
@@ -13,16 +13,16 @@ export type Build = { id: string; rev: number; name: string; cls: string; fill: 
 export type Item = {
   key: string; name: string; ic: number[] | null;
   stat?: string | string[]; rarity?: string; legend?: string; effects?: string[]; remakes?: string[];
-  spell?: string; // efsanevi amulet: yeniden yaptığı spell'in adı
-  spellIc?: number[] | null; // ve onun ikonu (küçük rozet)
-  texts?: string[]; // spell: oyunun ilgili açıklamaları
-  needs?: string[]; // talent: sağlanmayan şartlar (kırmızı satırlar)
+  spell?: string; // legendary amulet: name of the spell it reworks
+  spellIc?: number[] | null; // and its icon (small badge)
+  texts?: string[]; // spell: the game's matching descriptions
+  needs?: string[]; // talent: unmet requirements (red lines)
   rankText?: string; // talent: "Rank 0/3"
 };
 
 export const SPRITE = sprite;
-// sprite değişince v= değerini artır: dosya adı sabit, tarayıcı eskisini 1 gün tutar
-export const SPRITE_URL = "/asbuilder/ikonlar.webp?v=0134";
+// raise v= when the sprite changes: the file name is fixed and browsers keep the old one for 1 day
+export const SPRITE_URL = "/asbuilder/icons.webp?v=0134";
 export const CLASSES = game.classes;
 export const STAGE_NAMES = ["Early Game", "Mid Game", "End Game", "Endless"];
 
@@ -49,7 +49,7 @@ export const STAT_UNIT: Record<string, string> = { pickup: "yd" };
 const spellsOf = (cls: string) => (game.spells as Record<string, Item[]>)[cls] ?? [];
 const legendByName = (name?: string) => (game.legends as Item[]).find((l) => l.name === name);
 
-// ASB2 kodundaki "liste" (konum için): spell ve efsanevi amulet = sınıfın spell'leri
+// the "list" in the ASB2 code (for positions): spell and legendary amulet = the class's spells
 export const spellKeysOf = (cls: string): string[] => spellsOf(cls).map((x) => x.key);
 export function kindList(kind: Kind, cls: string): Item[] {
   if (kind === "ring") return game.rings as Item[];
@@ -60,7 +60,7 @@ export function kindList(kind: Kind, cls: string): Item[] {
 
 export function info(cls: string, p: Pick): Item | undefined {
   if (p.t === "legend") {
-    // efsanevi amulet bir spell'e bağlıdır (addon formatı): her spell için etkisi ayrı
+    // a legendary amulet belongs to one spell (addon format): a separate effect per spell
     const s = spellsOf(cls).find((x) => x.key === p.k);
     if (!s?.legend) return undefined; // the spell has no legendary amulet (any more)
     const l = legendByName(s.legend);
@@ -69,9 +69,9 @@ export function info(cls: string, p: Pick): Item | undefined {
   return kindList(p.t, cls).find((i) => i.key === p.k);
 }
 
-// Palet sekmeleri addon'la aynı: Spells, Rings, Trinkets, Amulet (sıradan amulet'ler) ve Legendary amulet
-// (sınıfın her spell'i için, yeniden yaptığı spell'in küçük ikonuyla). Oyunun ikon vermediği (henüz oyunda
-// olmayan) efsanevi amulet'ler listelenmez, ama koddan gelen seçimler yine okunur.
+// Palette tabs as in the addon: Spells, Rings, Trinkets, Amulet (ordinary amulets) and Legendary amulet
+// (one per spell of the class, with the small icon of the spell it reworks). Legendary amulets the game has no
+// icon for (not in the game yet) are not listed, but picks coming from a code are still read.
 export type Tab = Group | "legend";
 export const TABS: { tab: Tab; label: string }[] = [...GROUPS.map((g) => ({ tab: g.group as Tab, label: g.label })), { tab: "legend", label: "Legendary" }];
 
@@ -87,7 +87,7 @@ export function palette(tab: Tab, cls: string): { t: Kind; item: Item }[] {
 
 export const statText = (i: Item) => (Array.isArray(i.stat) ? i.stat.join(", ") : i.stat ?? "").replace(/\{max\}/g, "").replace(/\{\w+\}/g, "X");
 
-// amulet'in ikinci temel statında sayı varsa, ikinci hedef girilebilir (addon: StatTemplate2)
+// if the amulet's second base stat has a number, a second target can be entered (addon: StatTemplate2)
 export const hasSecondTarget = (i?: Item) => Array.isArray(i?.stat) && i.stat.length > 1 && /\d/.test(i.stat[1]);
 
 export const num = (v: number) => (v === Math.floor(v) ? String(v) : v.toFixed(1));
@@ -118,7 +118,7 @@ export const countGroup = (picks: Pick[], group: Group) => picks.filter((p) => G
 export const countBans = (picks: Pick[]) => picks.filter((p) => p.ban).length;
 export const countAlts = (picks: Pick[], group: Group) => picks.filter((p) => p.alt && GROUP[p.t] === group).length;
 
-// addon: AB.Fit. Bir seçim daha sığıyor mu; ana yerler doluysa alternatif olur.
+// addon: AB.Fit. Whether one more pick fits; when the main slots are full it becomes an alternative.
 export function fit(picks: Pick[], p: Pick): boolean {
   if (p.ban) return countBans(picks) < MAX_BAN;
   const g = GROUP[p.t];
@@ -129,7 +129,7 @@ export function fit(picks: Pick[], p: Pick): boolean {
   return true;
 }
 
-// ---- talent ağaçları: veri oyundan (game.json), yerleşim şablon görsellerden (talent-layout.json)
+// ---- talent trees: data from the game (game.json), layout from the template images (talent-layout.json)
 export type Talent = { key: string; name: string; ic: number[] | null; desc: string; tier: string | null; req: string | null; sup?: string | null };
 export type TalentTree = { name: string; list: Talent[] };
 export type TreeCell = { key: string; x: number; y: number; max: number; row: number; col: number; v?: number; vs?: number[]; last?: string; v2?: number; v2s?: number[]; sup?: number; needs?: string[][]; excl?: string[] };
@@ -138,12 +138,12 @@ export const TALENTS = game.talents as Record<string, TalentTree[]>;
 export const treeSlug = (tree: string) => tree.toLowerCase().replace(/\s+/g, "");
 export const treeLayout = (cls: string, tree: string): TreeLayout | undefined =>
   (talentLayout as Record<string, Record<string, TreeLayout>>)[cls]?.[treeSlug(tree)];
-// ağaç arka planı: "Classic talent backgrounds" albümünden (public/talents/<sınıf>-<ağaç>.webp)
+// tree background: from the "Classic talent backgrounds" album (public/talents/<class>-<tree>.webp)
 export const treeBg = (cls: string, tree: string) => `/asbuilder/talents/${cls}-${treeSlug(tree)}.webp`;
 
-// build.talent: { talentAnahtarı: rank, _o: [alma sırası] } JSON'u. Addon anlamaz, olduğu gibi saklar.
-// _o: her puan için bir anahtar, alındığı sırayla (rank 3 = 3 kez). Eski build'lerde yok: fullOrder doldurur.
-const ORDER_KEY = "_o", PATH_KEY = "_p"; // _p: yapan kişi "Leveling path"i açtı (çubuk + yol haritası görünür)
+// build.talent: JSON { talentKey: rank, _o: [pick order] }. The addon does not read it and keeps it as is.
+// _o: one key per point, in pick order (rank 3 = 3 times). Missing in older builds: fullOrder fills it in.
+const ORDER_KEY = "_o", PATH_KEY = "_p"; // _p: the author turned on "Leveling path" (slider and road map show)
 function parseTalent(s: string): Record<string, unknown> {
   try {
     const o = JSON.parse(s || "{}");
@@ -161,12 +161,12 @@ export function parseOrder(s: string): string[] {
 export const parsePath = (s: string) => parseTalent(s)[PATH_KEY] === 1;
 export const packRanks = (r: Record<string, number>, order: string[] = [], path = false) => {
   const clean = Object.fromEntries(Object.entries(r).filter(([, v]) => v > 0));
-  if (!Object.keys(clean).length) return path ? JSON.stringify({ [PATH_KEY]: 1 }) : ""; // puansızken de Leveling path işareti kalsın
+  if (!Object.keys(clean).length) return path ? JSON.stringify({ [PATH_KEY]: 1 }) : ""; // keep the Leveling path mark even without points
   const left = { ...clean }, o: string[] = [];
-  for (const k of order) if (left[k] > 0) { left[k]--; o.push(k); } // en çok rank kadar, bilinmeyen anahtar yok
+  for (const k of order) if (left[k] > 0) { left[k]--; o.push(k); } // at most rank times, no unknown keys
   return JSON.stringify({ ...clean, ...(o.length ? { [ORDER_KEY]: o } : {}), ...(path ? { [PATH_KEY]: 1 } : {}) });
 };
-// Her puan için bir anahtar, alma sırasıyla: kayıtlı sıra + (sırası bilinmeyenler) ağaç/satır sırası.
+// One key per point, in pick order: the saved order, then (those without a known order) tree and row order.
 export function fullOrder(cls: string, ranks: Record<string, number>, order: string[]): string[] {
   const left = { ...ranks }, out: string[] = [];
   for (const k of order) if ((left[k] ?? 0) > 0) { left[k]--; out.push(k); }
@@ -177,23 +177,23 @@ export function fullOrder(cls: string, ranks: Record<string, number>, order: str
   return out;
 }
 
-// Talent kuralları (oyundaki tooltip'le aynı): satır r'deki talent için üstündeki satırlara (0..r-1) toplam 5*r puan
-// ("Requires 30 points in Affliction") ve varsa ön koşul talent'ta en az 1 rank ("Requires 1 rank in Contagion").
-// Ön koşul: oyun tablosundaki `req`; milestone/capstone için bir üst milestone satırı (links, birden çoksa herhangi biri).
-// Alttan puan almak üstteki puanı kilitler: bir puan, seçili hiçbir talent'ın şartını bozacaksa geri alınamaz.
+// Talent rules (same as the game's tooltip): a talent in row r needs 5*r points in the rows above (0..r-1)
+// ("Requires 30 points in Affliction") and, if it has one, at least 1 rank in its prerequisite ("Requires 1 rank in Contagion").
+// Prerequisite: `req` in the game table; for milestone/capstone the milestone row above (links, any one if several).
+// Points below lock the points above: a point cannot be removed if that breaks the requirement of any picked talent.
 export const POINTS_PER_ROW = 5;
-// milestone/capstone talent'lar (tier'lı); oyunda normal talent'lar bunlara hiç bağlı değil, sadece milestone'lar kendi zincirine
+// milestone/capstone talents (tiered); in the game normal talents never depend on them, only milestones on their own chain
 const MILESTONES = new Set(Object.values(TALENTS).flatMap((ts) => ts.flatMap((t) => t.list.filter((x) => x.tier).map((x) => x.key))));
 export const spentAbove = (l: TreeLayout, ranks: Record<string, number>, row: number) =>
   l.cells.reduce((n, c) => n + (c.row < row ? ranks[c.key] ?? 0 : 0), 0);
 export function addState(l: TreeLayout, ranks: Record<string, number>, key: string) {
   const c = l.cells.find((x) => x.key === key)!;
   const need = c.row * POINTS_PER_ROW, have = spentAbove(l, ranks, c.row);
-  // oyundaki gibi ön koşul talent TAM rank'te olmalı: "Requires 3 ranks in Soul Devourer or Soul Link"
+  // as in the game the prerequisite talent must be at FULL rank: "Requires 3 ranks in Soul Devourer or Soul Link"
   const cmax = (k: string) => l.cells.find((x) => x.key === k)?.max ?? 1;
   const needs = MILESTONES.has(key) ? c.needs ?? [] : (c.needs ?? []).filter((keys) => !keys.every((k) => MILESTONES.has(k)));
   const groups = needs.map((keys) => ({ keys, n: Math.max(...keys.map(cmax)), met: keys.some((k) => (ranks[k] ?? 0) >= cmax(k)) }));
-  const ruled = (c.excl ?? []).filter((k) => (ranks[k] ?? 0) > 0); // "Rules out Soul Link": biri seçiliyse diğeri kapalı
+  const ruled = (c.excl ?? []).filter((k) => (ranks[k] ?? 0) > 0); // "Rules out Soul Link": with one picked the other is off
   return { need, have, pointsMet: have >= need, groups, ruled, unlocked: have >= need && groups.every((g) => g.met) && ruled.length === 0, full: (ranks[key] ?? 0) >= c.max };
 }
 export function canRemove(l: TreeLayout, ranks: Record<string, number>, key: string) {
@@ -201,8 +201,8 @@ export function canRemove(l: TreeLayout, ranks: Record<string, number>, key: str
   return l.cells.every((c) => !(next[c.key] ?? 0) || addState(l, next, c.key).unlocked);
 }
 
-// Açıklamadaki {v}/{v2} yerine oyundaki sayı: değer exe'deki etkiden (v), yüzde işaretliyse x100, rank kadar çarpılır
-// (öğrenilmediyse 1. rank). "Every {v}th kill" gibi tam sayılı olanlar çarpılmaz.
+// {v}/{v2} in a description become the game's number: the value comes from the effect in the exe (v), x100 for
+// percentages, multiplied by the rank (rank 1 if not learned). Whole counts like "Every {v}th kill" are not multiplied.
 export function talentText(desc: string, c: { v?: number; vs?: number[]; v2?: number; v2s?: number[]; last?: string; max?: number }, rank: number) {
   const r = Math.max(1, rank);
   const f = (x: number) => String(Math.round(x * 100) / 100);
@@ -211,23 +211,23 @@ export function talentText(desc: string, c: { v?: number; vs?: number[]; v2?: nu
     .replace(/(%?)\{v2\}(%?)/g, (m, pre, p) => {
       // Turkish puts the sign first ("%{v2}", "%X"): still a percentage, the sign stays where the text has it
       const pct = (n: number) => (pre ? "%" + f(n * 100) : f(n * 100) + "%");
-      const at = c.v2s?.[r - 1]; // rank'a göre doğrusal olmayan v2 (Flametongue 10/20/50)
+      const at = c.v2s?.[r - 1]; // v2 that is not linear in the rank (Flametongue 10/20/50)
       if (at !== undefined) return pre || p ? pct(at) : f(at);
       return c.v2 === undefined ? m : pre || p ? pct(c.v2 * r) : f(c.v2 * r);
     })
     .replace(/(%?)X(th)?(%?)/g, (m, pre, th, p) => {
       const pct = (n: number) => (pre ? "%" + f(n * 100) : f(n * 100) + "%");
-      const at = c.vs?.[r - 1]; // rank'a göre doğrusal olmayanlar (Windfury Weapon 10/18/..): her rank'ın kendi değeri
+      const at = c.vs?.[r - 1]; // values not linear in the rank (Windfury Weapon 10/18/..): each rank has its own value
       if (at !== undefined) return pre || p ? pct(at) : f(at);
       return c.v === undefined ? m : th ? pre + f(c.v) + th + p : pre || p ? pct(c.v * r) : f(c.v * r);
     });
 }
 
 
-// ---- rework'ten önceki ("eski") build'ler. Bir sınıfın talent/spell verisi yeniden yazılınca eski build'ler bozulur:
-// a) talent'ında artık ağaçta olmayan anahtar var, b) hiçbir sınıfta olmayan (kalkmış) spell/amulet seçimi var,
-// c) yayınlanmış satır, o sınıfın rework tarihinden (yayına çıkış) önce son kez güncellenmiş.
-// Yeni bir rework gelirse: REWORKED'a sınıfı ve yayına çıkış tarihini ekle. Başka bir şey gerekmez.
+// ---- builds from before a rework ("old"). When a class's talent or spell data is rewritten, old builds break:
+// a) their talents hold a key no longer in the tree, b) they pick a spell or amulet no class has (removed),
+// c) the shared row was last updated before that class's rework date (its release).
+// For a new rework: add the class and its release date to REWORKED. Nothing else is needed.
 export const REWORKED: Record<string, string> = { shaman: "2026-11-01T01:25:30.000Z" };
 export const oldLabel = (cls: string) => `Old version of ${CLASSES.find((c) => c.key === cls)?.name ?? cls}`;
 export const NO_TALENT_WARNING = "No talent data found in build code";
@@ -253,8 +253,8 @@ type Pick2Build = { cls: string; talent: string; stages: { picks: Pick[] }[] };
 export const isOldRow = (cls: string, talent: string, updatedAt: string) =>
   !!REWORKED[cls] && (updatedAt < REWORKED[cls] || staleTalentKeys(cls, parseRanks(talent)).length > 0);
 
-// ---- talent'ın verdiği spell: Rockbiter Initiation ile gelen Rockbiter Weapon, talent seçilince spell listesine kendiliğinden
-// girer (her aşamaya, eksikse); spell talent'sız da seçilebilir, talent kalkınca bir şey silinmez. Kural verisi: GRANTS.
+// ---- spells granted by a talent: Rockbiter Weapon from Rockbiter Initiation joins the spell list on its own when the
+// talent is picked (every stage, if missing); the spell can be picked without the talent, and removing the talent deletes nothing. Rule data: GRANTS.
 export const GRANTS: Record<string, { cls: string; spell: string }> = { rockbiter_initiation: { cls: "shaman", spell: "rockbiter" }, enh_stormbound_echoes: { cls: "shaman", spell: "stormstrike" } };
 export const grantedBy = (cls: string, spell: string) => Object.keys(GRANTS).find((k) => GRANTS[k].cls === cls && GRANTS[k].spell === spell);
 export function syncGrants(b: Build) {
@@ -269,11 +269,11 @@ export function syncGrants(b: Build) {
   }
 }
 
-// bir yapıda en çok 51 talent puanı (oyunun "51 at most" sınırı), üç ağaç toplamı
+// at most 51 talent points per build (the game's "51 at most" limit), all three trees together
 export const MAX_TALENT_POINTS = 51;
 export const totalRanks = (r: Record<string, number>) => Object.values(r).reduce((n, v) => n + (v > 0 ? v : 0), 0);
 
-// kullanıcıdan gelen bağlantı: yalnız mutlak https adresi tıklanabilir olur
+// a link from the user: only an absolute https address becomes clickable
 export function safeHref(link: string): string | null {
   try { const u = new URL(link); return u.protocol === "https:" ? u.href : null; } catch { return null; }
 }

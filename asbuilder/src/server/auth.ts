@@ -1,11 +1,11 @@
-import { createHash, randomBytes, randomInt } from "node:crypto";
+import { createHash, createHmac, randomBytes, randomInt } from "node:crypto";
 import { cookies } from "next/headers";
-import { d1 } from "./d1";
+import { postgres } from "./postgres";
 
 export const COOKIE = "asb_s";
 const YEAR = 365 * 24 * 3600;
 
-export const db = d1;
+export const db = postgres;
 
 export const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 export const json = (body: unknown, status = 200) =>
@@ -47,13 +47,19 @@ export async function readBody(req: Request, max = 2048): Promise<Record<string,
 export const clientIp = (req: Request) =>
   (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
 
-// Fixed-window counter in the DB. Key = action + hash of client IP (IP itself is never stored).
+// Keyed hash of an IP: a plain SHA-256 of an IPv4 address is reversed by trying all 2^32 of them.
+// The key lives only in this process, so stored hashes cannot be tied to an IP after a restart.
+// ponytail: rate counters start over on restart; a key in the env would keep them if that matters.
+const ipKey = ((globalThis as typeof globalThis & { asbuilderIpKey?: Buffer }).asbuilderIpKey ??= randomBytes(32));
+export const ipHash = (ip: string) => createHmac("sha256", ipKey).update(ip).digest("hex");
+
+// Fixed-window counter in the DB. Key = action + keyed hash of the client IP (the IP itself is never stored).
 export async function limited(req: Request, action: string, max: number, global = false) {
   const ip = global ? "all" : clientIp(req) || "?"; // global: one counter shared by every visitor
   const win = Math.floor(Date.now() / 3600000);
   const sql = db();
   const rows = (await sql`
-    INSERT INTO rate (key, window_start, count) VALUES (${action + ":" + sha(ip)}, ${win}, 1)
+    INSERT INTO rate (key, window_start, count) VALUES (${action + ":" + (global ? ip : ipHash(ip))}, ${win}, 1)
     ON CONFLICT (key, window_start) DO UPDATE SET count = rate.count + 1
     RETURNING count`) as { count: number }[];
   if (Math.random() < 0.02) await sql`DELETE FROM rate WHERE window_start < ${win - 24}`;
