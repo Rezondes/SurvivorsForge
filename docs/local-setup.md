@@ -83,8 +83,9 @@ dcl up -d --build
 dcl ps
 ```
 
-The first build takes a few minutes. All five services should become `healthy`. Then open
-http://localhost:3080. The local setup is its own Compose project (`survivorsforge-local`), so its
+The first build takes a few minutes. All six services should become `healthy` (`asbuilder-db`
+only runs once and exits). Then open http://localhost:3080; ASBuilder is at
+http://localhost:3080/asbuilder. The local setup is its own Compose project (`survivorsforge-local`), so its
 database is separate from the Postgres that `cargo test` uses.
 
 ## 4. Fill it with the verified addons

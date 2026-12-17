@@ -1,6 +1,6 @@
 "use client";
-// The game's own names and texts (made by scripts/i18n.py from its text tables) and the site's own words
-// (scripts/ui-i18n.txt) in the 10 most spoken languages the game ships: public/i18n/<lang>.json.
+// The game's own names and texts (generated from its text tables) and the site's own words in the 10 most
+// spoken languages the game ships: public/i18n/<lang>.json.
 import { useSyncExternalStore } from "react";
 
 export const LANGS = [

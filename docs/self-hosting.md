@@ -60,7 +60,8 @@ After saving, note from the App's settings page:
 ## 2. Configure
 
 The server needs no copy of the repository: `compose.yaml` pulls the images
-`ghcr.io/rezondes/survivorsforge-api` and `ghcr.io/rezondes/survivorsforge-web` and holds Caddy's
+`ghcr.io/rezondes/survivorsforge-api`, `ghcr.io/rezondes/survivorsforge-web` and
+`ghcr.io/rezondes/survivorsforge-asbuilder` and holds Caddy's
 configuration. Both files come with every release.
 
 ```bash
@@ -121,6 +122,11 @@ Your own GitHub user ID for `ADMIN_GITHUB_IDS` is the `id` field of
 | `LAUNCHER_BUILD_TOKEN` | no | Build token of the official launcher; with it a client that names itself `SurvivorsForge/<version>` without the token gets `403` (see [Official launcher builds](#official-launcher-builds)) | - |
 | `LAUNCHER_TOKEN_FROM` | no | First launcher version that has to send `LAUNCHER_BUILD_TOKEN`; older ones pass | `0.0.0` |
 | `LAUNCHER_REPO` | no | GitHub repository of the launcher; `/stats` shows its release downloads, and `/v1/github/*` serves it for the launcher's self-update besides the registry's repos | `Rezondes/SurvivorsForge` |
+| `ASBUILDER_DB_PASSWORD` | for ASBuilder | Password of ASBuilder's own database role `asbuilder`; `asbuilder-db` sets it on every start. Without it `asbuilder-db` exits with an error and ASBuilder does not start; the rest runs | output of `openssl rand -hex 24` |
+| `ASBUILDER_ADMIN_KEY` | no | Key for ASBuilder's moderation page `/asbuilder/moderation`, at least 32 characters; empty or shorter turns it off | output of `openssl rand -base64 48` |
+| `ASBUILDER_TRANSFER_PUBLIC_KEY` | no | Public key of the old asbuilds.app transfer page, to move signed-in accounts over; empty turns it off | - |
+| `ASBUILDER_TURNSTILE_SECRET` | no | Cloudflare Turnstile secret for ASBuilder's sign-up and publishing; needs an image built with `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | - |
+| `ASBUILDER_READ_ONLY` | no | `1`: ASBuilder can be browsed, every write answers `503` | - |
 | `GRAFANA_DB_PASSWORD` | with monitoring | Password of the read-only database role Grafana reads with | random |
 | `GRAFANA_ADMIN_PASSWORD` | with monitoring | Grafana's own admin account, for emergencies | random |
 | `GRAFANA_ALERT_WEBHOOK_URL` | no | Discord webhook for Grafana's alerts; leave it out (not empty) to see them only in Grafana | - |
@@ -156,7 +162,8 @@ docker compose up -d
 docker compose ps
 ```
 
-All five services should become `healthy`. The API applies the database migrations on start
+All six services should become `healthy`, and `asbuilder-db` exits with code 0 once it has set
+up ASBuilder's database role. The API applies the database migrations on start
 (`MIGRATE_ON_START=true`); to run them by hand: `docker compose exec api forge-api migrate`.
 
 Carry over the old verified list. The addons are created without an owner; their authors claim

@@ -21,7 +21,7 @@ class Query implements PromiseLike<Row[]> {
   }
 }
 
-export function d1() {
+export function postgres() {
   function sql(parts: TemplateStringsArray, ...values: unknown[]) {
     return new Query(parts.reduce((s, part, i) => s + "$" + i + part), values);
   }

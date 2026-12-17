@@ -132,13 +132,14 @@ To approximate a Steam Deck in Game Mode, set `XDG_CURRENT_DESKTOP=gamescope` (f
 | `assets/survivorsforge.desktop` | Linux desktop entry: name, icon and app id for the AppImage |
 | `packaging/linux/` | `AppRun` and `build-appimage.sh` for the Linux AppImage |
 | `packaging/windows/` | `AppxManifest.xml` and tile icons for the Microsoft Store package |
-| `docker/` | Linux build and runtime containers for testing the launcher on Windows (see Tests), the platform images (`forge-api`, `forge-web`, `forge-grafana`), the monitoring configuration |
+| `docker/` | Linux build and runtime containers for testing the launcher on Windows (see Tests), the platform images (`forge-api`, `forge-web`, `forge-grafana`, `forge-asbuilder`), the monitoring configuration |
 | `ui/fonts/` | Morpheus (headings, shareware by Kiwi Media, `README-morpheus.txt`) and Marcellus (text, SIL Open Font License, `OFL-marcellus.txt`), embedded at build time |
 | `registry/verified.json` | Built-in copy of the verified addons (see Verified addon list) |
 | `tests/` | Integration tests for installation, GitHub fixtures |
 | `crates/slint-toast/` | Toasts for any Rust + Slint app: `Toasts` (info, success, warning, error, busy that turns into its result), `ui/toast.slint` with its own style, `sync` into a `VecModel`; how to use it in `src/lib.rs` |
 | `crates/forge-core/` | Shared with the platform: `.toc` parser, zip analysis and safe extraction, registry types and validation, asset glob matching, addon packs, dependency order, game version compatibility, trust levels |
 | `crates/` | The platform (see Platform) |
+| `asbuilder/` | ASBuilder, the build planner under `/asbuilder` (Next.js): pages, API routes, `db/schema.sql`, translations in `public/i18n/` |
 | `compose.yaml` (server), `compose.local.yaml` (whole platform locally), `compose.dev.yaml` (Postgres for `cargo test`), `.env.example`, `.env.local.example` | Running the platform (see [docs/self-hosting.md](docs/self-hosting.md), [docs/local-setup.md](docs/local-setup.md)) |
 | `scripts/compose-smoke.sh` | Smoke test of the API stack in CI |
 | `docs/` | Local setup, self-hosting, public API, guide for addon creators |
@@ -303,7 +304,9 @@ Each addon page has an **Issues** tab: the GitHub issues of its repo, read live 
 
 Players of the browser version of the game upload addons as one zip. An addon pack bundles at least two addons into that zip, every addon in its own folder, on the website (`/packs/new`) or in the launcher (*Browse*, tick the addons, *Save as zip* or *Share as link*). A shared pack link shows what is inside and gives the same zip.
 
-`compose.yaml` runs Postgres, API, worker, website and Caddy; the `monitoring` profile adds Prometheus, Loki, Tempo, Alloy, cAdvisor, node-exporter, a Docker socket proxy and Grafana (image built from `docker/forge-grafana.Dockerfile`). How to run it: [docs/local-setup.md](docs/local-setup.md) on your own machine, [docs/self-hosting.md](docs/self-hosting.md) on a server. Other launchers may read the addon index without a key: [docs/public-api.md](docs/public-api.md). Addon creators new to GitHub: [docs/creator-guide.md](docs/creator-guide.md), from the repo to one-button releases. The game's own addon API, as its author published it on Discord, is in [docs/addon-api.md](docs/addon-api.md). The website shows the three files as pages (`/docs/api-docs`, `/docs/creator-guide`, `/docs/addon-api`, listed on `/docs`), compiled in with `include_str!`.
+`compose.yaml` runs Postgres, API, worker, website, ASBuilder and Caddy; the `monitoring` profile adds Prometheus, Loki, Tempo, Alloy, cAdvisor, node-exporter, a Docker socket proxy and Grafana (image built from `docker/forge-grafana.Dockerfile`). How to run it: [docs/local-setup.md](docs/local-setup.md) on your own machine, [docs/self-hosting.md](docs/self-hosting.md) on a server. Other launchers may read the addon index without a key: [docs/public-api.md](docs/public-api.md). Addon creators new to GitHub: [docs/creator-guide.md](docs/creator-guide.md), from the repo to one-button releases. The game's own addon API, as its author published it on Discord, is in [docs/addon-api.md](docs/addon-api.md). The website shows the three files as pages (`/docs/api-docs`, `/docs/creator-guide`, `/docs/addon-api`, listed on `/docs`), compiled in with `include_str!`.
+
+ASBuilder (`asbuilder/`, a Next.js app) is the Azeroth Survivors build planner under `/asbuilder`, linked in the website's navigation. It has nothing in common with the rest of the platform but Postgres and Caddy: its own accounts (name, tag and recovery code), its own database role `asbuilder` that owns only the `asbuilder` schema (set up by the one-shot service `asbuilder-db`), networks of its own to Postgres and to Caddy (it reaches no other Forge service), and only its own `ASBUILDER_*` settings from `.env`. Its pages and texts come in the game's 10 languages, chosen in the browser; this is an exception for ASBuilder only.
 
 ## Launcher pages
 

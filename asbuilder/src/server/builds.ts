@@ -53,7 +53,7 @@ export function validateBuild(code: unknown, talent: unknown): { build: Build; c
 }
 
 // Talent tree (slug) holding the most points; ties go to the first tree in game order; null with no points.
-// Used by publish and by scripts/backfill-spec.ts.
+// Used by publish.
 export function specOf(cls: string, talent: string): string | null {
   const ranks = parseRanks(talent);
   let best: string | null = null, top = 0;

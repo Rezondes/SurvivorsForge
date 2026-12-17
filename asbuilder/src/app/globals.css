@@ -382,6 +382,8 @@ kbd { font: 600 .7rem/1 var(--font); color: var(--muted); border: 1px solid var(
 .sidetools .btn:hover:not(:disabled) { background: var(--surface-2); }
 .sidetools .btn.danger { color: var(--danger); border-color: #ff6b5e80; }
 .sidetools .wide2 { grid-column: 1 / -1; }
+/* the sidebar is narrow: longer translations ("Code importieren") wrap instead of running into the next button */
+.sidefoot2 .btn, .sidetools .btn { height: auto; min-height: 1.9rem; padding-block: .3rem; white-space: normal; line-height: 1.15; text-align: center; hyphens: auto; }
 .sidetools .btn.gh { background: #238636; border-color: #2ea043; color: #fff; }
 .sidetools .btn.gh:hover { background: #2ea043; border-color: #3fb950; }
 

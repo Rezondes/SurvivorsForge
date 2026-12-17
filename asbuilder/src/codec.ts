@@ -1,4 +1,4 @@
-// ASB2 profil/build kodu: addon'daki AB.Export / ImportV4 (Core.lua) ile bayt bayt aynı.
+// ASB2 profile/build code: byte for byte the same as AB.Export / ImportV4 in the addon (Core.lua).
 import { CLASSES, MAX_TALENT_POINTS, NO_TALENT_WARNING, OLD_IMPORT_ERROR, REWORKED, STAGE_NAMES, STAT_KEYS, TALENTS, fit, info, kindList, newBuild, noteOf, num, packRanks, parseRanks, setNote, staleTalentKeys, syncGrants, treeLayout, type Build, type Kind, type Pick } from "@/lib";
 import ARMORY from "@/data/armory.json";
 
@@ -100,9 +100,9 @@ function statsText(stats: Record<string, number>) {
   return STAT_KEYS.filter((k) => stats[k] !== undefined).map((k) => `${k}=${num(stats[k])}`).join(",");
 }
 
-// ASB2'nin gövdesi (sağlama toplamı ve "ASB2:" öneki olmadan); profil kodu bunu aynen içine alır
+// the ASB2 body (without checksum and "ASB2:" prefix); the profile code embeds it as is
 function buildBytes(b: Build): number[] {
-  const stages = b.stages.map((s) => ({ ...s, picks: s.picks.filter((p) => info(b.cls, p)) })); // başka sınıfın saklı spell'leri koda girmez
+  const stages = b.stages.map((s) => ({ ...s, picks: s.picks.filter((p) => info(b.cls, p)) })); // hidden spells of another class stay out of the code
   const out: number[] = [4];
   putStr(out, b.cls);
   out.push(b.fill === false ? 0 : 1);
@@ -128,7 +128,7 @@ function buildBytes(b: Build): number[] {
     }
     putStr(out, s.note);
   });
-  // bağlantı ve ekler en sonda: eski sürümler bunlardan önce okumayı bırakır
+  // link and extras come last: older versions stop reading before them
   const seconds: string[] = [];
   stages.forEach((s, i) => s.picks.forEach((p) => { if ((p.r2 ?? 0) > 0) seconds.push(`${i + 1}.${index.get(id(p))}=${num(p.r2!)}`); }));
   const st = stages.map((s, i) => [i + 1, statsText(s.stats)] as const).filter(([, t]) => t).map(([i, t]) => `${i}:${t}`);
@@ -224,7 +224,7 @@ function readBody(body: number[], strict = false): ImportResult {
     const list = kind ? kindList(kind, cls) : [];
     const pos = Math.floor(ref / 8);
     let d = list[pos - 1] && keyHash(list[pos - 1].key) === hash ? list[pos - 1] : undefined;
-    if (!d) { // konum kaymış: parmak izinden bul, iki aday varsa tahmin etme
+    if (!d) { // position shifted: find it by fingerprint, do not guess between two candidates
       const found = list.filter((x) => keyHash(x.key) === hash);
       if (found.length === 1) d = found[0];
     }
@@ -292,9 +292,9 @@ function readBody(body: number[], strict = false): ImportResult {
   return { build: b, skipped, warn };
 }
 
-// ---- profil kodu (ASBP): tüm build'ler. Her build sabit bir `id` ve `rev` taşır; silinen build'in
-// yerinde gövdesiz bir silme işareti durur. Gövde, ASB2 gövdesidir (addon aynı okuyucuyu kullanır).
-// `talent`: sitede girilen talent verisi; addon anlamaz, bozmadan saklayıp geri verir.
+// ---- profile code (ASBP): all builds. Each build carries a fixed `id` and `rev`; a deleted build
+// leaves a delete marker without a body. The body is the ASB2 body (the addon uses the same reader).
+// `talent`: talent data entered on the site; the addon does not read it but keeps and returns it unchanged.
 const PROFILE_VERSION = 5;
 const MAX_ENTRIES = 300;
 
